@@ -28,8 +28,7 @@ Deploy `dist/` to any static host (Hostinger, Netlify, Cloudflare Pages, GitHub 
   (https://www.lg.com/my/lg-subscribe/all/) on 11 Dec 2026. The listing has 71 products; only these 9 had loaded.
   Prices and promos change, so re-check them and update `pricesCheckedOn`.
 - Entries with `verified: false` are placeholders with no model or price. They work as category enquiries.
-- Product photos are not bundled because LG's images are not licensed for reuse. Put authorised images in
-  `public/products/` and set `image: '/products/name.jpg'`. Until then each card shows an illustrated tile.
+- Product photos for 8 of the 9 verified products are copied from the LG Malaysia listing into `public/products/` at the owner's request. LG owns them: remove or replace if LG objects. The GC-B257KLJR fridge has none because LG's listing shows a different (beige multi-door) fridge for it.
 - Contract length is not on the LG list page, so cards show the care or warranty period instead.
   Items tagged "To confirm with MOFAZ" in the FAQ need your own confirmed terms.
 - Social buttons stay hidden until you add a link in `site.ts`. Privacy and Terms text is generic: have it reviewed.

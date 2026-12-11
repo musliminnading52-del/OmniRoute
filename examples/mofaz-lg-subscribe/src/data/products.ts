@@ -43,11 +43,14 @@ export type Product = {
 }
 
 const LG = 'https://www.lg.com/my/'
+// Photos live in /public/products/<id>.jpg. BASE_URL keeps the path right on any host or sub-folder.
+const img = (id: string) => `${import.meta.env.BASE_URL}products/${id}.jpg`
 const PROMO = 'RM10 off monthly with 2 new LG subscriptions'
 
 export const PRODUCTS: Product[] = [
   {
     id: '65nu865bpsa', category: 'tvs', verified: true,
+    image: img('65nu865bpsa'),
     name: '65 inch LG NANO 4K UHD AI NU86 Smart TV 2026', model: '65NU865BPSA',
     monthly: 40, regularMonthly: 80, promoMonths: 9, coverage: '5 years warranty', label: PROMO,
     specs: ['65 inch screen', 'NANO 4K UHD', 'AI picture features', 'Smart TV (2026 model)'],
@@ -55,6 +58,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '55nu865bpsa', category: 'tvs', verified: true,
+    image: img('55nu865bpsa'),
     name: '55 inch LG NANO 4K UHD AI NU86 Smart TV 2026', model: '55NU865BPSA',
     monthly: 33, regularMonthly: 65, promoMonths: 9, coverage: '5 years warranty', label: PROMO,
     specs: ['55 inch screen', 'NANO 4K UHD', 'AI picture features', 'Smart TV (2026 model)'],
@@ -62,6 +66,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '50nu865bpsa', category: 'tvs', verified: true,
+    image: img('50nu865bpsa'),
     name: '50 inch LG NANO 4K UHD AI NU86 Smart TV 2026', model: '50NU865BPSA',
     monthly: 30, regularMonthly: 60, promoMonths: 9, coverage: '5 years warranty', label: PROMO,
     specs: ['50 inch screen', 'NANO 4K UHD', 'AI picture features', 'Smart TV (2026 model)'],
@@ -76,6 +81,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'f2515rntkar', category: 'washing-machines', verified: true,
+    image: img('f2515rntkar'),
     name: '15/8kg Front Load Washer Dryer with AI Direct Drive™ and TurboWash™', model: 'F2515RNTKAR',
     monthly: 48, regularMonthly: 95, promoMonths: 12, coverage: '7 years care', label: PROMO,
     specs: ['15kg wash / 8kg dry', 'Front load washer dryer', 'AI Direct Drive™', 'TurboWash™'],
@@ -83,6 +89,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'fx1411r5wr', category: 'washing-machines', verified: true,
+    image: img('fx1411r5wr'),
     name: '11/7kg Front Loading Washing Machine Essence White, AI Wash, TurboWash™ 360 Steam™', model: 'FX1411R5WR',
     monthly: 48, regularMonthly: 95, promoMonths: 12, coverage: '7 years care', label: PROMO,
     specs: ['11kg wash / 7kg dry', 'Front loading', 'AI Wash', 'TurboWash™ 360 and Steam™', 'Essence White'],
@@ -90,6 +97,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'tx2522at9gr', category: 'washing-machines', verified: true,
+    image: img('tx2522at9gr'),
     name: '22kg Top Load Washing Machine with Intelligent Fabric Care', model: 'TX2522AT9GR',
     label: 'New',
     specs: ['22kg capacity', 'Top load', 'AI DD™, 6 Motion™, TurboWash™', 'Essence Graphite'],
@@ -97,6 +105,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'rx10vhp3kr', category: 'washing-machines', verified: true,
+    image: img('rx10vhp3kr'),
     name: '10kg Dual Inverter Heat Pump™ Dryer with Auto Cleaning Condenser', model: 'RX10VHP3KR',
     monthly: 70, regularMonthly: 140, promoMonths: 9, coverage: '5 years care', label: PROMO,
     specs: ['10kg dryer', 'Dual Inverter Heat Pump™', 'Auto Cleaning Condenser'],
@@ -104,6 +113,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'as60glsg0', category: 'air-purifiers', verified: true,
+    image: img('as60glsg0'),
     name: 'LG PuriCare™ WallFit Air Purifier (Calming Beige)', model: 'AS60GLSG0',
     monthly: 40, regularMonthly: 80, promoMonths: 9, coverage: '7 years care', label: PROMO,
     specs: ['PuriCare™ WallFit', 'Wall or stand placement', 'Calming Beige'],
