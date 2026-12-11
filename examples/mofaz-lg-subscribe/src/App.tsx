@@ -6,7 +6,7 @@ import { Catalogue, ProductModal } from './components/Catalogue'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { OrderModal } from './components/OrderModal'
-import { Benefits, Contact, Faq, FloatingWhatsApp, Footer, Promotions } from './components/Sections'
+import { Benefits, Contact, Faq, FloatingWhatsApp, Footer, Promotions, Shop } from './components/Sections'
 import { CareService, CategoryTiles, HowToSubscribe, LgTabs, ThreeBenefits, WhatIs } from './components/Home'
 import { Dialog } from './components/ui'
 
@@ -46,6 +46,7 @@ export default function App() {
         <Benefits />
         <Promotions />
         <Faq />
+        <Shop />
         <Contact />
       </main>
       <Footer />

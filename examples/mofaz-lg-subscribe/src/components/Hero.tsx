@@ -71,9 +71,9 @@ export function Hero() {
             ))}
           </div>
           <div className="flex items-center rounded-full bg-black/80 text-white">
-            <button aria-label="Previous slide" onClick={() => go(-1)} className="grid size-9 place-items-center"><ChevronLeft size={18} strokeWidth={1.75} /></button>
-            <button aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} onClick={() => setPlaying(!playing)} className="grid size-9 place-items-center">{playing ? <Pause size={16} strokeWidth={1.75} /> : <Play size={16} strokeWidth={1.75} />}</button>
-            <button aria-label="Next slide" onClick={() => go(1)} className="grid size-9 place-items-center"><ChevronRight size={18} strokeWidth={1.75} /></button>
+            <button aria-label="Previous slide" onClick={() => go(-1)} className="press grid size-9 place-items-center"><ChevronLeft size={18} strokeWidth={1.75} /></button>
+            <button aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} onClick={() => setPlaying(!playing)} className="press grid size-9 place-items-center">{playing ? <Pause size={16} strokeWidth={1.75} /> : <Play size={16} strokeWidth={1.75} />}</button>
+            <button aria-label="Next slide" onClick={() => go(1)} className="press grid size-9 place-items-center"><ChevronRight size={18} strokeWidth={1.75} /></button>
           </div>
         </Container>
       </div>

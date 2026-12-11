@@ -78,7 +78,7 @@ export function Header() {
             <button onClick={() => goCategory('all', true)} className="flex h-10 w-44 items-center gap-2 rounded-full bg-white px-4 text-sm text-mute shadow-sm transition hover:shadow xl:w-10 xl:justify-center xl:px-0 2xl:w-56 2xl:justify-start 2xl:px-4" aria-label="Search products">
               <Search size={18} strokeWidth={1.75} className="shrink-0 text-ink" /><span className="xl:hidden 2xl:inline">Search</span>
             </button>
-            <a aria-label="Chat on WhatsApp" href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className="grid size-10 place-items-center rounded-full text-wa transition hover:bg-white"><MessageCircle size={22} strokeWidth={1.75} /></a>
+            <a aria-label="Chat on WhatsApp" href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className="press grid size-10 place-items-center rounded-full text-wa transition hover:bg-white"><MessageCircle size={22} strokeWidth={1.75} /></a>
           </div>
         </Container>
         <AnimatePresence>

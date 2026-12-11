@@ -5,13 +5,12 @@ import { CATEGORIES, PRODUCTS, priceLine, promoLine, type CategoryId, type Produ
 import { LG_TOTAL_PRODUCTS, SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
-import { CATEGORY_ICON } from './icons'
+import { CategoryIcon } from './CategoryIcon'
 import { btn, Container, Dialog, Reveal, SectionHead } from './ui'
 
 const norm = (s: string) => s.toLowerCase().replace(/[\s\-_.]/g, '')
 
 function ProductArt({ p, big }: { p: Product; big?: boolean }) {
-  const Icon = CATEGORY_ICON[p.category]
   return (
     <div className="relative aspect-square overflow-hidden rounded-2xl bg-soft">
       {p.image ? (
@@ -19,7 +18,7 @@ function ProductArt({ p, big }: { p: Product; big?: boolean }) {
       ) : (
         <div className="grid size-full place-items-center transition-transform duration-500 group-hover:scale-105">
           <div className="grid aspect-square w-[58%] place-items-center rounded-[28%] bg-white shadow-[0_16px_40px_-18px_rgba(0,0,0,.35)]">
-            <Icon className="size-[55%] text-brand" strokeWidth={1} />
+            <CategoryIcon id={p.category} size={96} className="size-[55%]" />
           </div>
         </div>
       )}
@@ -149,8 +148,8 @@ function Slider({ items }: { items: Product[] }) {
           </div>
         )}
         <div className="flex gap-2">
-          <button aria-label="Previous products" disabled={pos.atStart} onClick={() => by(-1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronLeft size={20} strokeWidth={1.75} /></button>
-          <button aria-label="Next products" disabled={pos.atEnd} onClick={() => by(1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronRight size={20} strokeWidth={1.75} /></button>
+          <button aria-label="Previous products" disabled={pos.atStart} onClick={() => by(-1)} className="press grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronLeft size={20} strokeWidth={1.75} /></button>
+          <button aria-label="Next products" disabled={pos.atEnd} onClick={() => by(1)} className="press grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronRight size={20} strokeWidth={1.75} /></button>
         </div>
       </div>
     </div>
@@ -169,7 +168,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
   }, [category, query])
   const count = (c: CategoryId) => PRODUCTS.filter((p) => p.category === c).length
 
-  const chip = (active: boolean) => `flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${active ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`
+  const chip = (active: boolean) => `press flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${active ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`
 
   return (
     <section id="catalogue" className="scroll-mt-24 bg-white py-16 sm:py-24">
@@ -177,12 +176,11 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
         <SectionHead title="All LG Subscribe Products" text={`Photos and prices come from the LG Malaysia listing, read on ${SITE.pricesCheckedOn}. They can change. Tap Order now to enquire on WhatsApp.`} />
 
         <div className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Product categories">
-          <button role="tab" aria-selected={category === 'all'} onClick={() => setCategory('all')} className={chip(category === 'all')}>All<span className="text-xs opacity-70">{PRODUCTS.length}</span></button>
+          <button role="tab" aria-selected={category === 'all'} onClick={() => setCategory('all')} className={chip(category === 'all')}><CategoryIcon id="all" size={22} />All<span className="text-xs opacity-70">{PRODUCTS.length}</span></button>
           {CATEGORIES.map((c) => {
-            const Icon = CATEGORY_ICON[c.id]
             return (
               <button key={c.id} role="tab" aria-selected={category === c.id} onClick={() => setCategory(c.id)} className={chip(category === c.id)}>
-                <Icon size={16} strokeWidth={1.75} />{c.label}<span className="text-xs opacity-70">{count(c.id)}</span>
+                <CategoryIcon id={c.id} size={22} />{c.label}<span className="text-xs opacity-70">{count(c.id)}</span>
               </button>
             )
           })}
@@ -215,11 +213,13 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
               <p className="mt-2 text-mute">Check the model number, or ask MOFAZ. Some LG Subscribe models are not listed here yet.</p>
               <a href={waUrl(`${GENERAL_MESSAGE}\nSaya cari model: ${query}`)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-5`}><MessageCircle size={18} strokeWidth={1.75} />Ask on WhatsApp</a>
             </div>
-          ) : view === 'slide' ? (
-            <Slider items={items} />
           ) : (
-            <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {items.map((p) => <ProductCard key={p.id} p={p} />)}
+            <motion.div key={`${category}-${view}-${query}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
+              {view === 'slide' ? (
+                <Slider items={items} />
+              ) : (
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+              )}
             </motion.div>
           )}
         </div>

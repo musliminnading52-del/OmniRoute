@@ -7,6 +7,7 @@ import { SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
 import { ICONS } from './icons'
+import { Navigation } from 'lucide-react'
 import { btn, Container, Reveal, SectionHead } from './ui'
 
 export function Benefits() {
@@ -99,6 +100,41 @@ export function Faq() {
               </div>
             )
           })}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+const B = import.meta.env.BASE_URL
+
+export function Shop() {
+  const { agent } = SITE
+  return (
+    <section id="store" className="bg-white py-16 sm:py-24">
+      <Container>
+        <SectionHead title="Visit our store" text="See the appliances in person at the LG Subscribe store in KipMall Bangi, and meet the MOFAZ agent who will look after your application." />
+        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <Reveal>
+            <figure className="overflow-hidden rounded-[var(--radius-card)] bg-beige">
+              <img src={`${B}shop/store.webp`} alt="LG Subscribe store at Lot L2-33A, Level 2, KipMall Bangi, showing refrigerators, a massage chair, water purifiers and washers" loading="lazy" width={1360} height={765} className="aspect-[16/9] w-full object-cover" />
+              <figcaption className="flex flex-wrap items-center justify-between gap-3 p-5">
+                <span className="text-sm"><span className="block font-semibold">{SITE.location}</span><span className="text-mute">{SITE.directions}</span></span>
+                <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.red} py-2.5`}><Navigation size={16} strokeWidth={1.75} />Get directions</a>
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-beige">
+              <img src={`${B}shop/agent.webp`} alt="MOFAZ LG Subscribe agent in a red MOFAZ jacket beside an LG Subscribe sign" loading="lazy" width={1024} height={1535} className="aspect-[4/3] w-full object-cover object-[50%_28%]" />
+              <div className="flex flex-1 flex-col p-5">
+                {agent.name && <p className="text-lg font-bold">{agent.name}</p>}
+                <p className={agent.name ? 'text-sm text-mute' : 'text-lg font-bold'}>{agent.role}</p>
+                <p className="mt-1 flex items-center gap-2 text-sm"><img src={`${B}lg/icons/call.svg`} width={22} height={22} alt="" />{SITE.whatsappDisplay}</p>
+                <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-5 w-full`}><MessageCircle size={18} strokeWidth={1.75} />Chat with your agent</a>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </Container>
     </section>

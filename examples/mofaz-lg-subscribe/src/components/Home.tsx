@@ -5,7 +5,8 @@ import { STEPS } from '../data/content'
 import { CATEGORIES, PRODUCTS } from '../data/products'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
-import { CATEGORY_ICON, ICONS } from './icons'
+import { CategoryIcon } from './CategoryIcon'
+import { ICONS } from './icons'
 import { btn, Container, Reveal } from './ui'
 
 const B = import.meta.env.BASE_URL
@@ -124,14 +125,13 @@ export function CategoryTiles() {
       <Container>
         <Reveal><h2 className="text-3xl font-bold sm:text-5xl">Product Category</h2></Reveal>
         <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <button onClick={() => goCategory('all')} className="group flex flex-col items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-semibold transition hover:bg-beige2">
-            <span className="grid size-14 place-items-center rounded-full bg-white text-xl font-black text-brand">All</span>All
+          <button onClick={() => goCategory('all')} className="press group flex flex-col items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-beige2">
+            <span className="grid size-14 place-items-center rounded-full bg-white"><CategoryIcon id="all" size={34} /></span>All
           </button>
           {CATEGORIES.map((c) => {
-            const Icon = CATEGORY_ICON[c.id]
             return (
-              <button key={c.id} onClick={() => goCategory(c.id)} className="group flex flex-col items-center gap-3 rounded-2xl bg-beige p-4 text-center text-sm font-semibold transition hover:bg-beige2">
-                <span className="grid size-14 place-items-center rounded-full bg-white text-ink transition group-hover:text-brand"><Icon size={26} strokeWidth={1.5} /></span>{c.label}
+              <button key={c.id} onClick={() => goCategory(c.id)} className="press group flex flex-col items-center gap-3 rounded-2xl bg-beige p-4 text-center text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-beige2">
+                <span className="grid size-14 place-items-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><CategoryIcon id={c.id} size={34} /></span>{c.label}
               </button>
             )
           })}

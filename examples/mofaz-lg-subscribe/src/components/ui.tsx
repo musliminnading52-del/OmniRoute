@@ -27,7 +27,7 @@ export const SectionHead = ({ title, text }: { title: string; text?: string }) =
 )
 
 export const btn = {
-  base: 'inline-flex items-center whitespace-nowrap justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 active:scale-[.98] disabled:opacity-50',
+  base: 'press inline-flex items-center whitespace-nowrap justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 active:scale-[.98] disabled:opacity-50',
   red: 'bg-brand text-white hover:bg-brand-dark',
   wa: 'bg-wa text-white hover:bg-wa-dark',
   line: 'border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white',

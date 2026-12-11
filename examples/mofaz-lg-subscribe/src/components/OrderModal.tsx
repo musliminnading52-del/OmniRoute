@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { MessageCircle } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Check, MessageCircle } from 'lucide-react'
 import type { Product } from '../data/products'
 import { buildOrderMessage, DURATIONS, enquiryFromProduct, validateEnquiry, waUrl, type Enquiry } from '../lib/whatsapp'
 import { btn, Dialog } from './ui'
@@ -40,6 +41,7 @@ export function OrderModal({ product, open, onClose }: { product: Product | null
 
       {sent ? (
         <div className="mt-6 rounded-2xl bg-soft p-6 text-center" role="status">
+          <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 14 }} className="mx-auto mb-3 grid size-14 place-items-center rounded-full bg-wa text-white"><Check size={28} strokeWidth={2.5} /></motion.span>
           <p className="font-semibold">WhatsApp should have opened with your message.</p>
           <p className="mt-1 text-sm text-mute">Press send in WhatsApp to reach MOFAZ. Nothing is sent until you do.</p>
           <a href={sent} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-5`}><MessageCircle size={18} strokeWidth={1.75} />Open WhatsApp again</a>
