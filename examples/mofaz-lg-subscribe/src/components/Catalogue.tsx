@@ -168,14 +168,22 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
   }, [category, query])
   const count = (c: CategoryId) => PRODUCTS.filter((p) => p.category === c).length
 
-  const chip = (active: boolean) => `press flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${active ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`
+  const chip = (active: boolean) => `press flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-medium transition ${active ? 'border-brand bg-brand/10 text-ink' : 'border-line bg-white hover:border-ink'}`
+  // On phones the chip row scrolls sideways: keep the selected chip in view.
+  const tabs = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const row = tabs.current
+    const on = row?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (!row || !on || row.scrollWidth <= row.clientWidth) return
+    row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' })
+  }, [category])
 
   return (
     <section id="catalogue" className="scroll-mt-24 bg-white py-16 sm:py-24">
       <Container>
         <SectionHead title="All LG Subscribe Products" text={`Photos and prices come from the LG Malaysia listing, read on ${SITE.pricesCheckedOn}. They can change. Tap Order now to enquire on WhatsApp.`} />
 
-        <div className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Product categories">
+        <div ref={tabs} className="no-scrollbar relative -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 [mask-image:linear-gradient(to_right,#000_92%,transparent)] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 md:[mask-image:none]" role="tablist" aria-label="Product categories">
           <button role="tab" aria-selected={category === 'all'} onClick={() => setCategory('all')} className={chip(category === 'all')}><CategoryIcon id="all" size={22} />All<span className="text-xs opacity-70">{PRODUCTS.length}</span></button>
           {CATEGORIES.map((c) => {
             return (

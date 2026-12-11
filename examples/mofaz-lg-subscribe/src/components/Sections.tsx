@@ -203,8 +203,8 @@ export function Footer() {
 export function FloatingWhatsApp() {
   return (
     <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" aria-label="Chat with MOFAZ on WhatsApp"
-      className="wa-pulse fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-wa px-5 py-3.5 text-sm font-semibold text-white shadow-xl transition hover:bg-wa-dark sm:bottom-6 sm:right-6">
-      <MessageCircle size={22} strokeWidth={1.75} /><span>WhatsApp MOFAZ</span>
+      className="wa-pulse fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-wa p-4 text-sm font-semibold text-white shadow-xl sm:px-5 sm:py-3.5 transition hover:bg-wa-dark sm:bottom-6 sm:right-6">
+      <MessageCircle size={22} strokeWidth={1.75} /><span className="max-sm:sr-only">WhatsApp MOFAZ</span>
     </a>
   )
 }
