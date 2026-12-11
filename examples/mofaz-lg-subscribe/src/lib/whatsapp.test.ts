@@ -22,6 +22,13 @@ describe('whatsapp', () => {
     expect(validateEnquiry({ ...filled, phone: '+60 13 909 7196' }).phone).toBeUndefined()
   })
 
+  it('every product has key selling points and a size', () => {
+    for (const p of PRODUCTS) {
+      expect(p.usp.length, p.model).toBeGreaterThan(0)
+      expect(p.size.trim(), p.model).not.toBe('')
+    }
+  })
+
   it('products without a listed price say so instead of inventing one', () => {
     const e = enquiryFromProduct(PRODUCTS.find((p) => !p.monthly)!)
     expect(e.model).toMatch(/\S/)

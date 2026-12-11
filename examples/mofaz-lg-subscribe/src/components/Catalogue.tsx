@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Check, ChevronLeft, ChevronRight, ExternalLink, Eye, LayoutGrid, Rows3, Search, MessageCircle } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Eye, LayoutGrid, MessageCircle, Rows3, Ruler, Search } from 'lucide-react'
 import { CATEGORIES, PRODUCTS, priceLine, promoLine, type CategoryId, type Product } from '../data/products'
 import { LG_TOTAL_PRODUCTS, SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
@@ -54,6 +54,10 @@ function ProductCard({ p, className = '' }: { p: Product; className?: string }) 
         <p className="text-xs font-medium text-mute">{cat.single}</p>
         <h3 className="mt-1 line-clamp-2 min-h-[2.75rem] text-base font-semibold leading-snug">{p.name}</h3>
         <p className="mt-1 text-sm text-mute">Model: <span className="font-medium text-ink">{p.model ?? 'To be confirmed'}</span></p>
+        <p className="mt-2 flex items-start gap-1.5 text-sm"><Ruler size={16} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" /><span><span className="text-mute">Size: </span><span className="font-medium">{p.size}</span></span></p>
+        <ul className="mt-2 min-h-[4.5rem] space-y-1 text-xs text-mute" aria-label="Key features">
+          {p.usp.slice(0, 3).map((u) => <li key={u} className="flex gap-1.5"><Check size={14} strokeWidth={2} className="mt-px shrink-0 text-brand" /><span className="line-clamp-2">{u}</span></li>)}
+        </ul>
         <div className="mt-3 min-h-[3.5rem]"><Price p={p} /></div>
         <p className="mt-2 text-xs text-mute">{p.coverage ? `Care and warranty: ${p.coverage}` : 'Subscription term: confirm with MOFAZ'}</p>
         <div className="mt-4 grid grid-cols-2 gap-2">
@@ -239,10 +243,12 @@ export function ProductModal({ p, onClose }: { p: Product | null; onClose: () =>
             <p className="text-sm font-medium text-mute">{CATEGORIES.find((c) => c.id === x.category)!.single}</p>
             <h2 className="mt-1 text-2xl font-bold leading-snug">{x.name}</h2>
             <p className="mt-2 text-mute">Model: <span className="font-semibold text-ink">{x.model ?? 'To be confirmed'}</span></p>
+            <p className="mt-3 flex items-start gap-2 text-sm"><Ruler size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" /><span><span className="text-mute">Size: </span><span className="font-semibold">{x.size}</span>{x.sizeFrom === 'name' && <span className="block text-xs text-mute">As stated in LG's product name. Ask MOFAZ for the full dimensions.</span>}</span></p>
             <div className="mt-4"><Price p={x} /></div>
             <ul className="mt-5 space-y-2">
               {x.coverage && <li className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />Care and warranty: {x.coverage}</li>}
-              {x.label && <li className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{x.label}</li>}
+              {x.label && <li className="flex gap-2 text-sm font-medium"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{x.label}</li>}
+              {x.usp.map((u) => <li key={u} className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{u}</li>)}
             </ul>
             <p className="mt-5 text-xs leading-relaxed text-mute">Listed on LG Malaysia on {SITE.pricesCheckedOn}. {x.monthly ? 'Promo and regular prices can change and need eligibility checks.' : 'MOFAZ will share the monthly price on WhatsApp.'}</p>
             <div className="mt-auto flex flex-wrap gap-3 pt-6">

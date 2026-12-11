@@ -1,3 +1,5 @@
+import { DETAILS } from './productDetails'
+
 // EDIT HERE to add, remove or change products. No component needs to change.
 //
 // Every product below was read from the LG Malaysia LG Subscribe listing
@@ -53,12 +55,17 @@ export type Product = {
   label?: string
   image?: string
   sourceUrl?: string
+  usp: string[] // key selling points
+  size: string // product size: W x H x D in mm, or screen / capacity / HP
+  sizeFrom: 'dimensions' | 'name'
 }
 
 // BASE_URL keeps the path right on any host or sub-folder.
 const img = (id: string) => `${import.meta.env.BASE_URL}products/${id}.jpg`
 
-export const PRODUCTS: Product[] = [
+type BaseProduct = Omit<Product, 'usp' | 'size' | 'sizeFrom'>
+
+const BASE: BaseProduct[] = [
   { id: 'gc-b257kljr', category: 'refrigerators', name: '664l Side by Side Fridge in Prime Silver', model: 'GC-B257KLJR', monthly: 43, regularMonthly: 85, promoMonths: 12, coverage: '7 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('gc-b257kljr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/refrigerators/gc-b257kljr/lgsubscribe' },
   { id: 'gxjb18jbqrc', category: 'refrigerators', name: '580L French Door Fridge in Essence Matte Black Finish', model: 'GXJB18JBQRC', monthly: 50, regularMonthly: 100, promoMonths: 9, coverage: '7 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('gxjb18jbqrc'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/refrigerators/gxjb18jbqrc/lgsubscribe' },
   { id: 'gv-k25ffger', category: 'refrigerators', name: '612l French Door Fridge with InstaView & Water Dispenser in White Glass Finish', model: 'GV-K25FFGER', monthly: 80, regularMonthly: 160, promoMonths: 9, coverage: '7 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('gv-k25ffger'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/refrigerators/gv-k25ffger/lgsubscribe' },
@@ -70,7 +77,7 @@ export const PRODUCTS: Product[] = [
   { id: 'grtf622pqhr', category: 'refrigerators', name: '603L Top Freezer Fridge in Essence Matt Black with Water Dispenser', model: 'GRTF622PQHR', image: img('grtf622pqhr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/refrigerators/grtf622pqhr/lgsubscribe' },
   { id: 'f2515rntkar', category: 'washer-dryers', name: '15/8kg Front Load Washer Dryer with with AI Direct Drive™ and TurboWash™', model: 'F2515RNTKAR', monthly: 48, regularMonthly: 95, promoMonths: 12, coverage: '7 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('f2515rntkar'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/washer-dryers/f2515rntkar/lgsubscribe' },
   { id: 'fx1411r5wr', category: 'washer-dryers', name: '11/7kg Front Loading Washing Machine Essence White AI Wash TurboWash™ 360 Steam™ – FX1411R5WR.AGWREML', model: 'FX1411R5WR', monthly: 48, regularMonthly: 95, promoMonths: 12, coverage: '7 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('fx1411r5wr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/washer-dryers/fx1411r5wr/lgsubscribe' },
-  { id: 'rx10vhp3kr', category: 'washer-dryers', name: '10kg Dual Inverter Heat Pump™Dryer with Auto Cleaning Condenser', model: 'RX10VHP3KR', monthly: 70, regularMonthly: 140, promoMonths: 9, coverage: '5 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('rx10vhp3kr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/washer-dryers/rx10vhp3kr/lgsubscribe' },
+  { id: 'rx10vhp3kr', category: 'washer-dryers', name: '10kg Dual Inverter Heat Pump™Dryer with Auto Cleaning Condenser', model: 'RX10VHP3KR', monthly: 70, regularMonthly: 140, promoMonths: 9, coverage: '5 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('rx10vhp3kr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/washer-dryers/rx10vhp3kr-aebreml/lgsubscribe' },
   { id: 'tx2522at9gr', category: 'washer-dryers', name: '22kg Top Load Washing Machine with Intelligent Fabric Care', model: 'TX2522AT9GR', label: 'New', image: img('tx2522at9gr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/washer-dryers/tx2522at9gr/lgsubscribe' },
   { id: 'rx10vhp3wr', category: 'washer-dryers', name: '10kg Dual Inverter Heat Pump™Dryer with Auto Cleaning Condenser', model: 'RX10VHP3WR', image: img('rx10vhp3wr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/washer-dryers/rx10vhp3wr/lgsubscribe' },
   { id: 'vd-h9066wsr', category: 'washer-dryers', name: '9kg Dual Inverter Heat Pump™Dryer with Auto Cleaning condenser', model: 'VD-H9066WSR', image: img('vd-h9066wsr'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/washer-dryers/vd-h9066wsr/lgsubscribe' },
@@ -80,7 +87,7 @@ export const PRODUCTS: Product[] = [
   { id: 's3-q24klypa', category: 'residential-air-conditioners', name: '2.5HP Dual Inverter Premium Air Conditioner with Ionizer and ThinQ™ Function (S3-Q24KLYPA.ATWGSE1)', model: 'S3-Q24KLYPA', monthly: 60, regularMonthly: 120, promoMonths: 9, coverage: '5 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('s3-q24klypa'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/residential-air-conditioners/s3-q24klypa/lgsubscribe' },
   { id: 's3-q09jaypp', category: 'residential-air-conditioners', name: '1.0HP Dual Inverter Premium Air Conditioner with Ionizer and ThinQ™ Function (S3-Q09JAYPP.ATWGSE1)', model: 'S3-Q09JAYPP', monthly: 40, regularMonthly: 80, promoMonths: 9, coverage: '5 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('s3-q09jaypp'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/residential-air-conditioners/s3-q09jaypp/lgsubscribe' },
   { id: 's3-q120agzb', category: 'residential-air-conditioners', name: '1.5HP DUALCOOL AI Air Conditioner with Soft Air Mode (S3-Q120AGZB.ATWGSE1)', model: 'S3-Q120AGZB', monthly: 48, regularMonthly: 95, promoMonths: 9, coverage: '5 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('s3-q120agzb'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/residential-air-conditioners/s3-q120agzb/lgsubscribe' },
-  { id: 's3-q18kaypa', category: 'residential-air-conditioners', name: '2.0HP Dual Inverter Premium Air Conditioner with Ionizer and ThinQ™ Function (S3-Q18KAYPA.ATWGSE1)', model: 'S3-Q18KAYPA', monthly: 55, regularMonthly: 110, promoMonths: 9, coverage: '5 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('s3-q18kaypa'), sourceUrl: 'https://www.lg.com/my/rent-up/residential-air-conditioners/s3-q18kaypa/lgsubscribe' },
+  { id: 's3-q18kaypa', category: 'residential-air-conditioners', name: '2.0HP Dual Inverter Premium Air Conditioner with Ionizer and ThinQ™ Function (S3-Q18KAYPA.ATWGSE1)', model: 'S3-Q18KAYPA', monthly: 55, regularMonthly: 110, promoMonths: 9, coverage: '5 years care', label: 'RM10 OFF monthly with 2 new LG subscriptions', image: img('s3-q18kaypa'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/residential-air-conditioners/s3-q18kaypa/lgsubscribe' },
   { id: 's3-q18klppa', category: 'residential-air-conditioners', name: '2.0HP Dual Inverter Premium Air Conditioner with Ionizer and ThinQ™ Function (S3-Q18KLPPA.ATWGSE1)', model: 'S3-Q18KLPPA', image: img('s3-q18klppa'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/residential-air-conditioners/s3-q18klppa/lgsubscribe' },
   { id: 's3-q12jarpa', category: 'residential-air-conditioners', name: '1.5HP Stylish ARTCOOL™ Air Conditioner with DUAL Inverter, Mirror', model: 'S3-Q12JARPA', image: img('s3-q12jarpa'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/residential-air-conditioners/s3-q12jarpa/lgsubscribe' },
   { id: 's3-q24k2rpa', category: 'residential-air-conditioners', name: '2.5HP Stylish ARTCOOL™ Air Conditioner with DUAL Inverter, Mirror', model: 'S3-Q24K2RPA', image: img('s3-q24k2rpa'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/residential-air-conditioners/s3-q24k2rpa/lgsubscribe' },
@@ -120,6 +127,8 @@ export const PRODUCTS: Product[] = [
   { id: 'mh21bby-abbreml', category: 'massage-chairs', name: 'LG Massage Recliner in Beige', model: 'MH21BBY.ABBREML', image: img('mh21bby-abbreml'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/massage-chairs/mh21bby-abbreml/lgsubscribe' },
   { id: 'mh21rry', category: 'massage-chairs', name: 'LG Massage Recliner in Brown', model: 'MH21RRY', image: img('mh21rry'), sourceUrl: 'https://www.lg.com/my/lg-subscribe/massage-chairs/mh21rry/lgsubscribe' },
 ]
+
+export const PRODUCTS: Product[] = BASE.map((p) => ({ ...p, ...DETAILS[p.id] }))
 
 export const priceLine = (p: Product) =>
   p.monthly ? `RM ${p.monthly} / month` : 'Monthly price on request'

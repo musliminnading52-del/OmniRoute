@@ -4,7 +4,7 @@ import type { Product } from '../data/products'
 import { buildOrderMessage, DURATIONS, enquiryFromProduct, validateEnquiry, waUrl, type Enquiry } from '../lib/whatsapp'
 import { btn, Dialog } from './ui'
 
-const GENERAL: Product = { id: 'general', category: 'refrigerators', name: 'General LG Subscribe enquiry', model: 'To be confirmed' }
+const GENERAL: Product = { id: 'general', category: 'refrigerators', name: 'General LG Subscribe enquiry', model: 'To be confirmed', usp: [], size: '', sizeFrom: 'name' }
 
 export function OrderModal({ product, open, onClose }: { product: Product | null; open: boolean; onClose: () => void }) {
   const p = product ?? GENERAL

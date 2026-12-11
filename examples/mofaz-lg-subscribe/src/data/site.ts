@@ -4,8 +4,8 @@ export const SITE = {
   subtitle: 'LG Subscribe Kipmall Bangi',
   whatsappDisplay: '013 909 7196',
   whatsappIntl: '60139097196',
-  location: 'KipMall Bangi, Malaysia',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=KIPMall+Bangi',
+  location: 'Lot L2-33A, Level 2, KipMall Bangi, Malaysia',
+  mapsUrl: 'https://share.google/oZV802H7tNVohTDci',
   officialUrl: 'https://www.lg.com/my/lg-subscribe/',
   // Date the prices in products.ts were last read from the LG Malaysia listing.
   pricesCheckedOn: '11 Dec 2026',
