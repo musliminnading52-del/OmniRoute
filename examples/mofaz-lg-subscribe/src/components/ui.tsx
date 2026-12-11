@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 
 export const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 2xl:max-w-[1440px] ${className}`}>{children}</div>
 )
 
 // One quiet entrance for section headings and blocks; motion is switched off by MotionConfig for reduced-motion users.

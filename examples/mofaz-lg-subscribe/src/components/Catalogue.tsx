@@ -143,7 +143,7 @@ function Slider({ items }: { items: Product[] }) {
           <div className="flex flex-wrap items-center gap-1.5" aria-label="Slide position">
             {items.map((p, n) => (
               <button key={p.id} aria-label={`Go to product ${n + 1}`} onClick={() => to(n)}
-                className={`h-2 rounded-full transition-all duration-300 ${n === pos.active ? 'w-7 bg-brand' : 'w-2 bg-ink/20 hover:bg-ink/40'}`} />
+                className={`relative h-2 rounded-full transition-all duration-300 before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] ${n === pos.active ? 'w-7 bg-brand' : 'w-2 bg-ink/20 hover:bg-ink/40'}`} />
             ))}
           </div>
         )}
@@ -179,7 +179,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
   }, [category])
 
   return (
-    <section id="catalogue" className="scroll-mt-24 bg-white py-16 sm:py-24">
+    <section id="catalogue" className="bg-white py-16 sm:py-24">
       <Container>
         <SectionHead title="All LG Subscribe Products" text={`Photos and prices come from the LG Malaysia listing, read on ${SITE.pricesCheckedOn}. They can change. Tap Order now to enquire on WhatsApp.`} />
 

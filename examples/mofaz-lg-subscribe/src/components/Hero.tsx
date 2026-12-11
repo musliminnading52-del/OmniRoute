@@ -62,7 +62,7 @@ export function Hero() {
         <Container className="flex items-center gap-3 pb-4">
           <div className="flex flex-1 gap-1.5" role="tablist" aria-label="Choose slide">
             {SLIDES.map((x, n) => (
-              <button key={x.id} role="tab" aria-selected={n === i} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)} className="group h-5 flex-1 py-2">
+              <button key={x.id} role="tab" aria-selected={n === i} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)} className="group h-9 flex-1 py-4">
                 <span className={`relative block h-0.5 overflow-hidden ${s.light ? 'bg-ink/25' : 'bg-white/35'}`}>
                   <span key={`${i}-${run}`} className={`absolute inset-0 origin-left ${s.light ? 'bg-ink' : 'bg-white'}`}
                     style={n < i ? { transform: 'scaleX(1)' } : n === i ? (run ? { animation: `seg ${SLIDE_MS}ms linear forwards` } : { transform: 'scaleX(1)' }) : { transform: 'scaleX(0)' }} />

@@ -155,8 +155,8 @@ export function Contact() {
           <div className="rounded-[var(--radius-card)] bg-white p-7">
             <h3 className="text-lg font-bold">{SITE.brand.toUpperCase().replace(' LG SUBSCRIBE', '')} LG Subscribe Kipmall Bangi</h3>
             <ul className="mt-5 space-y-4 text-sm">
-              <li className="flex gap-3"><MapPin size={20} strokeWidth={1.75} className="shrink-0 text-brand" /><span>{SITE.location}<br /><a className="font-medium text-brand underline" href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a></span></li>
-              <li className="flex gap-3"><Phone size={20} strokeWidth={1.75} className="shrink-0 text-brand" /><a href={`tel:+${SITE.whatsappIntl}`} className="font-medium">{SITE.whatsappDisplay}</a></li>
+              <li className="flex gap-3"><MapPin size={20} strokeWidth={1.75} className="shrink-0 text-brand" /><span>{SITE.location}<br /><a className="inline-block py-2 font-medium text-brand underline" href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a></span></li>
+              <li className="flex gap-3"><Phone size={20} strokeWidth={1.75} className="shrink-0 text-brand" /><a href={`tel:+${SITE.whatsappIntl}`} className="inline-block py-2 font-medium">{SITE.whatsappDisplay}</a></li>
             </ul>
             {socials.length > 0 && <div className="mt-5 flex flex-wrap gap-2">{socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.line} px-4 py-2`}>{s.label}</a>)}</div>}
           </div>

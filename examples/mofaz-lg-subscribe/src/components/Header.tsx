@@ -36,24 +36,26 @@ export function Header() {
   return (
     <>
       <header className={`sticky top-0 z-50 bg-beige transition-shadow ${scrolled ? 'shadow-[0_8px_24px_-14px_rgba(0,0,0,.35)]' : ''}`}>
-        <Container className="flex items-center justify-between pt-3">
+        <Container className="flex items-center justify-between gap-2 py-3 xl:pb-0">
           <a href="#home" className="flex items-center gap-2.5" aria-label={`${SITE.brand}, home`}>
             <span className="grid size-9 place-items-center rounded-xl bg-brand text-base font-black text-white">M</span>
             <span className="leading-none">
               <span className="block text-lg font-extrabold tracking-tight">MOFAZ</span>
-              <span className="mt-0.5 block text-[10px] font-medium text-mute">LG Subscribe · Kipmall Bangi</span>
+              <span className="mt-0.5 hidden text-xs font-medium text-mute sm:block">LG Subscribe · Kipmall Bangi</span>
             </span>
           </a>
-          <div className="ml-auto mr-2 flex items-center gap-4">
-            <a href={SITE.officialUrl} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1 text-xs font-medium text-ink/80 hover:text-ink sm:flex">Official LG Subscribe<ArrowUpRight size={14} strokeWidth={1.75} /></a>
-            <button onClick={() => openOrder(null)} className={`${btn.base} ${btn.red} px-5 py-2`}>Order now</button>
+            <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
+            <a href={SITE.officialUrl} target="_blank" rel="noopener noreferrer" className="mr-1 hidden items-center gap-1 text-xs font-medium text-ink/80 hover:text-ink lg:flex">Official LG Subscribe<ArrowUpRight size={14} strokeWidth={1.75} /></a>
+            <button aria-label="Search products" onClick={() => goCategory('all', true)} className="press hidden size-10 place-items-center rounded-full bg-white shadow-sm sm:grid xl:hidden"><Search size={18} strokeWidth={1.75} /></button>
+            <a aria-label="Chat on WhatsApp" href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className="press hidden size-10 place-items-center rounded-full text-wa hover:bg-white sm:grid xl:hidden"><MessageCircle size={22} strokeWidth={1.75} /></a>
+            <button onClick={() => openOrder(null)} className={`${btn.base} ${btn.red} px-4 py-2.5 sm:px-5`}>Order now</button>
           </div>
-          <button aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-full xl:hidden">
+          <button aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)} className="press grid size-11 place-items-center rounded-full xl:hidden">
             {open ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
           </button>
         </Container>
-        <Container className="flex h-14 items-center justify-between gap-4">
-          <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
+        <Container className="hidden h-14 items-center justify-between gap-4 xl:flex">
+          <nav aria-label="Main" className="flex items-center gap-5">
             {NAV.map((n) =>
               n.cat === 'all' ? (
                 <div key={n.label} className="group/dd relative">
@@ -89,13 +91,15 @@ export function Header() {
                   <a key={n.label} href={n.href ?? '#catalogue'} className="border-b border-beige2 py-3.5 text-base font-semibold"
                     onClick={(e) => { setOpen(false); if (n.cat) { e.preventDefault(); goCategory(n.cat) } }}>{n.label}</a>
                 ))}
+                <button onClick={() => { setOpen(false); goCategory('all', true) }} className="flex items-center gap-2 border-b border-beige2 py-3.5 text-left text-base font-semibold"><Search size={18} strokeWidth={1.75} />Search products</button>
+                <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center gap-2 border-b border-beige2 py-3.5 text-base font-semibold text-wa"><MessageCircle size={18} strokeWidth={1.75} />WhatsApp MOFAZ</a>
                 <button onClick={() => { setOpen(false); openOrder(null) }} className={`${btn.base} ${btn.red} my-4`}>Order now</button>
               </Container>
             </motion.nav>
           )}
         </AnimatePresence>
       </header>
-      <div className="bg-beige2 text-xs text-ink/80">
+      <div className="hidden bg-beige2 text-xs text-ink/80 sm:block">
         <Container className="flex h-10 items-center gap-1.5"><a href="#home" className="hover:underline">Home</a><ChevronRight size={14} strokeWidth={1.75} />LG Subscribe</Container>
       </div>
     </>

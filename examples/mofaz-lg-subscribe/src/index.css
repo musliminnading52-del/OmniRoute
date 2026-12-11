@@ -16,7 +16,8 @@
   --radius-card: 1.25rem;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (min-width: 1280px) { html { scroll-padding-top: 130px; } }
 body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
