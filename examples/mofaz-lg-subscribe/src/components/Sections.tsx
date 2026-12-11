@@ -170,7 +170,7 @@ export function Footer() {
   const { goCategory, openLegal } = useActions()
   const l = 'text-sm text-white/70 transition hover:text-white'
   return (
-    <footer className="bg-ink pb-28 pt-14 text-white sm:pb-14">
+    <footer className="bg-ink pb-36 pt-14 text-white">
       <Container>
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
@@ -203,7 +203,7 @@ export function Footer() {
 export function FloatingWhatsApp() {
   return (
     <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" aria-label="Chat with MOFAZ on WhatsApp"
-      className="wa-pulse fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-wa p-4 text-sm font-semibold text-white shadow-xl sm:px-5 sm:py-3.5 transition hover:bg-wa-dark sm:bottom-6 sm:right-6">
+      className="wa-pulse fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-wa p-4 text-sm font-semibold text-white shadow-xl sm:px-5 sm:py-3.5 transition hover:bg-wa-dark sm:bottom-20 sm:right-6">
       <MessageCircle size={22} strokeWidth={1.75} /><span className="max-sm:sr-only">WhatsApp MOFAZ</span>
     </a>
   )
