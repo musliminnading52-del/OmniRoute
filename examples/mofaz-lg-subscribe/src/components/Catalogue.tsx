@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, ExternalLink, Eye, LayoutGrid, Rows3, Search, MessageCircle } from 'lucide-react'
 import { CATEGORIES, PRODUCTS, priceLine, promoLine, type CategoryId, type Product } from '../data/products'
-import { SITE } from '../data/site'
+import { LG_TOTAL_PRODUCTS, SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
 import { CATEGORY_ICON } from './icons'
@@ -80,14 +80,14 @@ const CARD_W = 'w-[78%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[ca
 function Slider({ items }: { items: Product[] }) {
   const el = useRef<HTMLDivElement>(null)
   const drag = useRef({ x: 0, left: 0, moved: false, down: false })
-  const [pos, setPos] = useState({ active: 0, atStart: true, atEnd: false })
+  const [pos, setPos] = useState({ active: 0, atStart: true, atEnd: false, ratio: 0, thumb: 1 })
 
   const measure = useCallback(() => {
     const e = el.current
     if (!e) return
     const max = e.scrollWidth - e.clientWidth
     const ratio = max > 0 ? e.scrollLeft / max : 0
-    setPos({ active: Math.round(ratio * (items.length - 1)), atStart: e.scrollLeft < 4, atEnd: e.scrollLeft > max - 4 })
+    setPos({ active: Math.round(ratio * (items.length - 1)), atStart: e.scrollLeft < 4, atEnd: e.scrollLeft > max - 4, ratio, thumb: e.clientWidth / e.scrollWidth })
   }, [items.length])
   useEffect(() => { if (el.current) el.current.scrollLeft = 0; measure() }, [items, measure])
 
@@ -132,12 +132,18 @@ function Slider({ items }: { items: Product[] }) {
         {items.map((p) => <ProductCard key={p.id} p={p} className={`${CARD_W} shrink-0 snap-start`} />)}
       </div>
       <div className="mt-6 flex items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1.5" aria-label="Slide position">
-          {items.map((p, n) => (
-            <button key={p.id} aria-label={`Go to product ${n + 1}`} onClick={() => to(n)}
-              className={`h-2 rounded-full transition-all duration-300 ${n === pos.active ? 'w-7 bg-brand' : 'w-2 bg-ink/20 hover:bg-ink/40'}`} />
-          ))}
-        </div>
+        {items.length > 12 ? (
+          <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-ink/15" aria-hidden="true">
+            <span className="absolute inset-y-0 rounded-full bg-brand transition-[left] duration-150" style={{ width: `${pos.thumb * 100}%`, left: `${pos.ratio * (1 - pos.thumb) * 100}%` }} />
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-1.5" aria-label="Slide position">
+            {items.map((p, n) => (
+              <button key={p.id} aria-label={`Go to product ${n + 1}`} onClick={() => to(n)}
+                className={`h-2 rounded-full transition-all duration-300 ${n === pos.active ? 'w-7 bg-brand' : 'w-2 bg-ink/20 hover:bg-ink/40'}`} />
+            ))}
+          </div>
+        )}
         <div className="flex gap-2">
           <button aria-label="Previous products" disabled={pos.atStart} onClick={() => by(-1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronLeft size={20} strokeWidth={1.75} /></button>
           <button aria-label="Next products" disabled={pos.atEnd} onClick={() => by(1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronRight size={20} strokeWidth={1.75} /></button>
@@ -162,9 +168,9 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
   const chip = (active: boolean) => `flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${active ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`
 
   return (
-    <section id="catalogue" className="py-20">
+    <section id="catalogue" className="scroll-mt-24 bg-white py-16 sm:py-24">
       <Container>
-        <SectionHead title="LG Subscribe products" text={`Prices below were read from the LG Malaysia listing on ${SITE.pricesCheckedOn} and can change. Tap Order now to enquire on WhatsApp.`} />
+        <SectionHead title="All LG Subscribe Products" text={`Photos and prices come from the LG Malaysia listing, read on ${SITE.pricesCheckedOn}. They can change. Tap Order now to enquire on WhatsApp.`} />
 
         <div className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Product categories">
           <button role="tab" aria-selected={category === 'all'} onClick={() => setCategory('all')} className={chip(category === 'all')}>All<span className="text-xs opacity-70">{PRODUCTS.length}</span></button>
@@ -202,7 +208,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
           ) : items.length === 0 ? (
             <div className="rounded-[var(--radius-card)] bg-soft p-10 text-center">
               <p className="text-lg font-semibold">No product matches “{query}”.</p>
-              <p className="mt-2 text-mute">Check the model number, or ask MOFAZ. Many more LG Subscribe models exist than are listed here.</p>
+              <p className="mt-2 text-mute">Check the model number, or ask MOFAZ. Some LG Subscribe models are not listed here yet.</p>
               <a href={waUrl(`${GENERAL_MESSAGE}\nSaya cari model: ${query}`)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-5`}><MessageCircle size={18} strokeWidth={1.75} />Ask on WhatsApp</a>
             </div>
           ) : view === 'slide' ? (
@@ -213,7 +219,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
             </motion.div>
           )}
         </div>
-        <Reveal><p className="mt-8 text-sm text-mute">Showing selected models. Ask MOFAZ about any other LG Subscribe product on the <a className="font-medium text-brand underline" href={SITE.officialUrl} target="_blank" rel="noopener noreferrer">LG Malaysia site</a>.</p></Reveal>
+        <Reveal><p className="mt-8 text-sm text-mute">Showing {PRODUCTS.length} of the {LG_TOTAL_PRODUCTS} products LG lists. Ask MOFAZ about the rest, or see them on the <a className="font-medium text-brand underline" href={SITE.officialUrl} target="_blank" rel="noopener noreferrer">LG Malaysia site</a>.</p></Reveal>
       </Container>
     </section>
   )
@@ -236,11 +242,9 @@ export function ProductModal({ p, onClose }: { p: Product | null; onClose: () =>
             <div className="mt-4"><Price p={x} /></div>
             <ul className="mt-5 space-y-2">
               {x.coverage && <li className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />Care and warranty: {x.coverage}</li>}
-              {x.specs.map((s) => <li key={s} className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{s}</li>)}
+              {x.label && <li className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{x.label}</li>}
             </ul>
-            {x.verified
-              ? <p className="mt-5 text-xs leading-relaxed text-mute">Listed on LG Malaysia on {SITE.pricesCheckedOn}. {priceLine(x) !== 'Monthly price on request' ? 'Promo and regular prices can change and need eligibility checks.' : ''}</p>
-              : <p className="mt-5 text-xs leading-relaxed text-mute">Placeholder entry. MOFAZ will share available models and prices on WhatsApp.</p>}
+            <p className="mt-5 text-xs leading-relaxed text-mute">Listed on LG Malaysia on {SITE.pricesCheckedOn}. {x.monthly ? 'Promo and regular prices can change and need eligibility checks.' : 'MOFAZ will share the monthly price on WhatsApp.'}</p>
             <div className="mt-auto flex flex-wrap gap-3 pt-6">
               <button onClick={() => { onClose(); openOrder(x) }} className={`${btn.base} ${btn.red} flex-1`}>Order now</button>
               {x.sourceUrl && <a href={x.sourceUrl} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.line}`}>LG page<ExternalLink size={16} strokeWidth={1.75} /></a>}

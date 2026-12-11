@@ -24,11 +24,15 @@ Deploy `dist/` to any static host (Hostinger, Netlify, Cloudflare Pages, GitHub 
 
 ## About the data
 
-- The 9 products with `verified: true` were read from the LG Malaysia LG Subscribe listing
-  (https://www.lg.com/my/lg-subscribe/all/) on 11 Dec 2026. The listing has 71 products; only these 9 had loaded.
-  Prices and promos change, so re-check them and update `pricesCheckedOn`.
-- Entries with `verified: false` are placeholders with no model or price. They work as category enquiries.
-- Product photos for 8 of the 9 verified products are copied from the LG Malaysia listing into `public/products/` at the owner's request. LG owns them: remove or replace if LG objects. The GC-B257KLJR fridge has none because LG's listing shows a different (beige multi-door) fridge for it.
-- Contract length is not on the LG list page, so cards show the care or warranty period instead.
-  Items tagged "To confirm with MOFAZ" in the FAQ need your own confirmed terms.
+- `src/data/products.ts` holds 60 products with prices, care periods and photos, read from the LG Malaysia
+  LG Subscribe listing (https://www.lg.com/my/lg-subscribe/all/) on 11 Dec 2026. LG lists 71. The other 11 sit behind
+  the site's "View more" button, which could not be loaded automatically (LG blocks automated browsers). Add them to
+  `products.ts` by hand, or ask for another data pull.
+- Product photos, the hero banners and the benefit images in `public/` were copied from the LG Malaysia site at the
+  owner's request. LG owns them: remove or replace any of them if LG objects.
+- The hero slides, "What is LG Subscribe?", "3 Benefits" and Care Service text follow the LG Malaysia LG Subscribe
+  homepage. The Ohsem dates and offers are LG's own and expire: edit `SLIDES` in `src/components/Hero.tsx`.
+- Products with no monthly price on the LG listing show "Monthly price on request". Contract length is not on the
+  list page, so cards show the care or warranty period instead. FAQ answers tagged "To confirm with MOFAZ" need your
+  own confirmed terms.
 - Social buttons stay hidden until you add a link in `site.ts`. Privacy and Terms text is generic: have it reviewed.

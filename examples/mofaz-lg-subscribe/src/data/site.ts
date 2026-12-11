@@ -16,3 +16,6 @@ export const SITE = {
     { label: 'TikTok', href: '' },
   ],
 }
+
+// Number of products LG lists on its all-products page when the data was read.
+export const LG_TOTAL_PRODUCTS = 71

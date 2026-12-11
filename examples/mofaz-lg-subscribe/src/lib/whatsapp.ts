@@ -22,7 +22,7 @@ export const enquiryFromProduct = (p: Product): Enquiry => ({
   name: '',
   phone: '',
   product: p.name,
-  model: p.model ?? 'To be confirmed',
+  model: p.model,
   monthly: [priceLine(p), promoLine(p)].filter(Boolean).join(' (') + (promoLine(p) ? ')' : ''),
   duration: DURATIONS[0],
   location: '',

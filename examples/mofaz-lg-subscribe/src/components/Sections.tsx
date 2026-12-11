@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { BENEFITS, FAQ, PROMOTIONS, STEPS } from '../data/content'
+import { BENEFITS, FAQ, PROMOTIONS } from '../data/content'
 import { PRODUCTS, CATEGORIES, priceLine, promoLine } from '../data/products'
 import { SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
@@ -11,9 +11,9 @@ import { btn, Container, Reveal, SectionHead } from './ui'
 
 export function Benefits() {
   return (
-    <section className="bg-soft py-20" id="why">
+    <section className="bg-white py-16 sm:py-24" id="why">
       <Container>
-        <SectionHead title="Why MOFAZ LG Subscribe" text="Some benefits come from the LG programme and some from MOFAZ’s own assistance. Each card says which." />
+        <SectionHead title="Why subscribe through MOFAZ" text="Some benefits come from the LG programme and some from MOFAZ’s own assistance. Each card says which." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map((b, n) => {
             const Icon = ICONS[b.icon]
@@ -30,30 +30,6 @@ export function Benefits() {
           })}
         </div>
         <p className="mt-6 text-sm text-mute">Benefits depend on the product and plan. Check the details of each product before you apply.</p>
-      </Container>
-    </section>
-  )
-}
-
-export function HowItWorks() {
-  return (
-    <section id="how" className="py-20">
-      <Container>
-        <SectionHead title="How LG Subscribe works" />
-        <ol className="relative grid gap-8 md:grid-cols-4">
-          <div className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-line md:block" aria-hidden="true" />
-          {STEPS.map((s, n) => {
-            const Icon = ICONS[s.icon]
-            return (
-              <Reveal key={s.title} delay={n * 0.1}>
-                <li className="relative flex gap-4 md:flex-col md:items-center md:text-center">
-                  <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full bg-brand text-white shadow-lg ring-8 ring-white"><Icon size={24} strokeWidth={1.75} /></span>
-                  <div><h3 className="font-semibold">Step {n + 1}: {s.title}</h3><p className="mt-1 text-sm leading-relaxed text-mute">{s.text}</p></div>
-                </li>
-              </Reveal>
-            )
-          })}
-        </ol>
       </Container>
     </section>
   )
@@ -83,7 +59,7 @@ export function Promotions() {
                   <p className="text-xs text-mute">{promoLine(p)}</p>
                   <p className="mt-4 text-sm font-medium">{pr.period}</p>
                   <p className="mt-2 text-xs leading-relaxed text-mute">{pr.terms}</p>
-                  <div className="mt-auto flex gap-2 pt-5">
+                  <div className="mt-auto flex flex-wrap gap-2 pt-5">
                     <button onClick={() => openOrder(p)} className={`${btn.base} ${btn.wa} flex-1 px-4 py-2.5`}><MessageCircle size={16} strokeWidth={1.75} />Enquire</button>
                     <button onClick={() => goCategory(p.category)} className={`${btn.base} ${btn.line} px-4 py-2.5`}>View range</button>
                   </div>
@@ -100,7 +76,7 @@ export function Promotions() {
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="py-20">
+    <section id="faq" className="bg-beige py-16 sm:py-24">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
         <SectionHead title="Questions we hear most" text="Short answers. Anything marked to confirm depends on the product, so ask MOFAZ." />
         <div className="divide-y divide-line border-y border-line">
@@ -132,7 +108,7 @@ export function Faq() {
 export function Contact() {
   const socials = SITE.socials.filter((s) => s.href)
   return (
-    <section id="contact" className="bg-soft py-20">
+    <section id="contact" className="bg-beige2 py-16 sm:py-24">
       <Container className="grid items-center gap-10 lg:grid-cols-2">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Have questions? Let’s talk on WhatsApp.</h2>
