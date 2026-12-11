@@ -1,0 +1,253 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Eye, LayoutGrid, Rows3, Search, MessageCircle } from 'lucide-react'
+import { CATEGORIES, PRODUCTS, priceLine, promoLine, type CategoryId, type Product } from '../data/products'
+import { SITE } from '../data/site'
+import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
+import { useActions } from '../ctx'
+import { CATEGORY_ICON } from './icons'
+import { btn, Container, Dialog, Reveal, SectionHead } from './ui'
+
+const norm = (s: string) => s.toLowerCase().replace(/[\s\-_.]/g, '')
+
+function ProductArt({ p, big }: { p: Product; big?: boolean }) {
+  const Icon = CATEGORY_ICON[p.category]
+  return (
+    <div className="relative aspect-square overflow-hidden rounded-2xl bg-soft">
+      {p.image ? (
+        <img src={p.image} alt={p.name} loading="lazy" draggable={false} className="size-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
+      ) : (
+        <div className="grid size-full place-items-center transition-transform duration-500 group-hover:scale-105">
+          <div className="grid aspect-square w-[58%] place-items-center rounded-[28%] bg-white shadow-[0_16px_40px_-18px_rgba(0,0,0,.35)]">
+            <Icon className="size-[55%] text-brand" strokeWidth={1} />
+          </div>
+        </div>
+      )}
+      {p.label && (
+        <span className={`absolute left-3 top-3 max-w-[85%] rounded-full bg-white px-3 py-1 font-semibold text-brand shadow-sm ${big ? 'text-sm' : 'text-xs'}`}>{p.label}</span>
+      )}
+    </div>
+  )
+}
+
+function Price({ p }: { p: Product }) {
+  if (!p.monthly) return <p className="text-base font-semibold text-ink">Monthly price on request</p>
+  return (
+    <div>
+      <p className="flex items-baseline gap-2">
+        <span className="text-2xl font-extrabold tracking-tight text-brand">RM {p.monthly}</span>
+        <span className="text-sm font-medium text-mute">/ month</span>
+        {p.regularMonthly && <span className="text-sm text-mute line-through">RM {p.regularMonthly}</span>}
+      </p>
+      <p className="mt-0.5 text-xs text-mute">{promoLine(p)}</p>
+    </div>
+  )
+}
+
+function ProductCard({ p, className = '' }: { p: Product; className?: string }) {
+  const { openOrder, openDetail } = useActions()
+  const cat = CATEGORIES.find((c) => c.id === p.category)!
+  return (
+    <article className={`group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(0,0,0,.4)] ${className}`}>
+      <ProductArt p={p} />
+      <div className="mt-4 flex flex-1 flex-col">
+        <p className="text-xs font-medium text-mute">{cat.single}</p>
+        <h3 className="mt-1 line-clamp-2 min-h-[2.75rem] text-base font-semibold leading-snug">{p.name}</h3>
+        <p className="mt-1 text-sm text-mute">Model: <span className="font-medium text-ink">{p.model ?? 'To be confirmed'}</span></p>
+        <div className="mt-3 min-h-[3.5rem]"><Price p={p} /></div>
+        <p className="mt-2 text-xs text-mute">{p.coverage ? `Care and warranty: ${p.coverage}` : 'Subscription term: confirm with MOFAZ'}</p>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <button onClick={() => openDetail(p)} className={`${btn.base} ${btn.line} px-3 py-2.5`}><Eye size={16} strokeWidth={1.75} />Details</button>
+          <button onClick={() => openOrder(p)} className={`${btn.base} ${btn.red} px-3 py-2.5`}>Order now</button>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function Skeleton({ className = '' }: { className?: string }) {
+  return (
+    <div className={`animate-pulse rounded-[var(--radius-card)] border border-line p-4 ${className}`} aria-hidden="true">
+      <div className="aspect-square rounded-2xl bg-soft" />
+      <div className="mt-4 h-3 w-1/3 rounded bg-soft" /><div className="mt-3 h-4 w-5/6 rounded bg-soft" />
+      <div className="mt-3 h-6 w-1/2 rounded bg-soft" /><div className="mt-6 h-10 rounded-full bg-soft" />
+    </div>
+  )
+}
+
+const CARD_W = 'w-[78%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]'
+
+function Slider({ items }: { items: Product[] }) {
+  const el = useRef<HTMLDivElement>(null)
+  const drag = useRef({ x: 0, left: 0, moved: false, down: false })
+  const [pos, setPos] = useState({ active: 0, atStart: true, atEnd: false })
+
+  const measure = useCallback(() => {
+    const e = el.current
+    if (!e) return
+    const max = e.scrollWidth - e.clientWidth
+    const ratio = max > 0 ? e.scrollLeft / max : 0
+    setPos({ active: Math.round(ratio * (items.length - 1)), atStart: e.scrollLeft < 4, atEnd: e.scrollLeft > max - 4 })
+  }, [items.length])
+  useEffect(() => { if (el.current) el.current.scrollLeft = 0; measure() }, [items, measure])
+
+  const step = () => {
+    const c = el.current?.firstElementChild as HTMLElement | undefined
+    return c ? c.offsetWidth + 24 : 300
+  }
+  const by = (d: number) => el.current?.scrollBy({ left: d * step(), behavior: 'smooth' })
+  const to = (n: number) => el.current?.scrollTo({ left: n * step(), behavior: 'smooth' })
+
+  // Mouse drag; touch uses the browser's native swipe and momentum.
+  const onMouseDown = (ev: React.MouseEvent) => {
+    const e = el.current!
+    drag.current = { x: ev.clientX, left: e.scrollLeft, moved: false, down: true }
+    e.style.scrollSnapType = 'none'
+    e.style.cursor = 'grabbing'
+    const move = (m: MouseEvent) => {
+      const dx = m.clientX - drag.current.x
+      if (Math.abs(dx) > 5) drag.current.moved = true
+      e.scrollLeft = drag.current.left - dx
+    }
+    const up = () => {
+      window.removeEventListener('mousemove', move)
+      window.removeEventListener('mouseup', up)
+      e.style.scrollSnapType = ''
+      e.style.cursor = ''
+      drag.current.down = false
+    }
+    window.addEventListener('mousemove', move)
+    window.addEventListener('mouseup', up)
+  }
+
+  return (
+    <div className="relative">
+      <div
+        ref={el} onScroll={measure} onMouseDown={onMouseDown}
+        onClickCapture={(e) => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false } }}
+        className="no-scrollbar flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [&_img]:select-none"
+        role="region" aria-label="Products, swipe sideways" tabIndex={0}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') by(1); if (e.key === 'ArrowLeft') by(-1) }}
+      >
+        {items.map((p) => <ProductCard key={p.id} p={p} className={`${CARD_W} shrink-0 snap-start`} />)}
+      </div>
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-1.5" aria-label="Slide position">
+          {items.map((p, n) => (
+            <button key={p.id} aria-label={`Go to product ${n + 1}`} onClick={() => to(n)}
+              className={`h-2 rounded-full transition-all duration-300 ${n === pos.active ? 'w-7 bg-brand' : 'w-2 bg-ink/20 hover:bg-ink/40'}`} />
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <button aria-label="Previous products" disabled={pos.atStart} onClick={() => by(-1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronLeft size={20} strokeWidth={1.75} /></button>
+          <button aria-label="Next products" disabled={pos.atEnd} onClick={() => by(1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit"><ChevronRight size={20} strokeWidth={1.75} /></button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function Catalogue({ category, setCategory }: { category: CategoryId | 'all'; setCategory: (c: CategoryId | 'all') => void }) {
+  const [query, setQuery] = useState('')
+  const [view, setView] = useState<'slide' | 'grid'>('slide')
+  const [loading, setLoading] = useState(true)
+  useEffect(() => { const t = setTimeout(() => setLoading(false), 450); return () => clearTimeout(t) }, [])
+
+  const items = useMemo(() => {
+    const q = norm(query)
+    return PRODUCTS.filter((p) => (category === 'all' || p.category === category) && (!q || norm(`${p.name}${p.model ?? ''}${p.label ?? ''}`).includes(q)))
+  }, [category, query])
+  const count = (c: CategoryId) => PRODUCTS.filter((p) => p.category === c).length
+
+  const chip = (active: boolean) => `flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${active ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`
+
+  return (
+    <section id="catalogue" className="py-20">
+      <Container>
+        <SectionHead title="LG Subscribe products" text={`Prices below were read from the LG Malaysia listing on ${SITE.pricesCheckedOn} and can change. Tap Order now to enquire on WhatsApp.`} />
+
+        <div className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Product categories">
+          <button role="tab" aria-selected={category === 'all'} onClick={() => setCategory('all')} className={chip(category === 'all')}>All<span className="text-xs opacity-70">{PRODUCTS.length}</span></button>
+          {CATEGORIES.map((c) => {
+            const Icon = CATEGORY_ICON[c.id]
+            return (
+              <button key={c.id} role="tab" aria-selected={category === c.id} onClick={() => setCategory(c.id)} className={chip(category === c.id)}>
+                <Icon size={16} strokeWidth={1.75} />{c.label}<span className="text-xs opacity-70">{count(c.id)}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label className="relative block sm:w-96">
+            <span className="sr-only">Search by model number or name</span>
+            <Search size={18} strokeWidth={1.75} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-mute" />
+            <input id="product-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search model number, e.g. 55NU865BPSA"
+              className="w-full rounded-full border border-line bg-white py-3 pl-11 pr-4 text-sm outline-none transition focus:border-brand" />
+          </label>
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <p className="text-sm text-mute" aria-live="polite">{items.length} {items.length === 1 ? 'product' : 'products'}</p>
+            <div className="flex rounded-full border border-line p-1" role="group" aria-label="Layout">
+              {([['slide', Rows3, 'Slider'], ['grid', LayoutGrid, 'Grid']] as const).map(([v, Icon, label]) => (
+                <button key={v} aria-pressed={view === v} aria-label={`${label} view`} onClick={() => setView(v)}
+                  className={`grid size-9 place-items-center rounded-full transition ${view === v ? 'bg-ink text-white' : 'hover:bg-soft'}`}><Icon size={18} strokeWidth={1.75} /></button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8">
+          {loading ? (
+            <div className="flex gap-6 overflow-hidden">{[0, 1, 2, 3].map((n) => <Skeleton key={n} className={`${CARD_W} shrink-0`} />)}</div>
+          ) : items.length === 0 ? (
+            <div className="rounded-[var(--radius-card)] bg-soft p-10 text-center">
+              <p className="text-lg font-semibold">No product matches “{query}”.</p>
+              <p className="mt-2 text-mute">Check the model number, or ask MOFAZ. Many more LG Subscribe models exist than are listed here.</p>
+              <a href={waUrl(`${GENERAL_MESSAGE}\nSaya cari model: ${query}`)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-5`}><MessageCircle size={18} strokeWidth={1.75} />Ask on WhatsApp</a>
+            </div>
+          ) : view === 'slide' ? (
+            <Slider items={items} />
+          ) : (
+            <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {items.map((p) => <ProductCard key={p.id} p={p} />)}
+            </motion.div>
+          )}
+        </div>
+        <Reveal><p className="mt-8 text-sm text-mute">Showing selected models. Ask MOFAZ about any other LG Subscribe product on the <a className="font-medium text-brand underline" href={SITE.officialUrl} target="_blank" rel="noopener noreferrer">LG Malaysia site</a>.</p></Reveal>
+      </Container>
+    </section>
+  )
+}
+
+export function ProductModal({ p, onClose }: { p: Product | null; onClose: () => void }) {
+  const { openOrder } = useActions()
+  const last = useRef(p)
+  if (p) last.current = p
+  const x = last.current
+  return (
+    <Dialog open={!!p} onClose={onClose} title={x?.name ?? 'Product'} wide>
+      {x && (
+        <div className="grid gap-8 md:grid-cols-2">
+          <ProductArt p={x} big />
+          <div className="flex flex-col pr-2">
+            <p className="text-sm font-medium text-mute">{CATEGORIES.find((c) => c.id === x.category)!.single}</p>
+            <h2 className="mt-1 text-2xl font-bold leading-snug">{x.name}</h2>
+            <p className="mt-2 text-mute">Model: <span className="font-semibold text-ink">{x.model ?? 'To be confirmed'}</span></p>
+            <div className="mt-4"><Price p={x} /></div>
+            <ul className="mt-5 space-y-2">
+              {x.coverage && <li className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />Care and warranty: {x.coverage}</li>}
+              {x.specs.map((s) => <li key={s} className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{s}</li>)}
+            </ul>
+            {x.verified
+              ? <p className="mt-5 text-xs leading-relaxed text-mute">Listed on LG Malaysia on {SITE.pricesCheckedOn}. {priceLine(x) !== 'Monthly price on request' ? 'Promo and regular prices can change and need eligibility checks.' : ''}</p>
+              : <p className="mt-5 text-xs leading-relaxed text-mute">Placeholder entry. MOFAZ will share available models and prices on WhatsApp.</p>}
+            <div className="mt-auto flex flex-wrap gap-3 pt-6">
+              <button onClick={() => { onClose(); openOrder(x) }} className={`${btn.base} ${btn.red} flex-1`}>Order now</button>
+              {x.sourceUrl && <a href={x.sourceUrl} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.line}`}>LG page<ExternalLink size={16} strokeWidth={1.75} /></a>}
+            </div>
+          </div>
+        </div>
+      )}
+    </Dialog>
+  )
+}

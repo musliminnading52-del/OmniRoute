@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-brand: #a50034;
+  --color-brand-dark: #820029;
+  --color-ink: #1a1a1a;
+  --color-mute: #5f5f5f;
+  --color-soft: #f4f4f4;
+  --color-line: #e4e4e4;
+  --color-wa: #15803d;
+  --color-wa-dark: #116a32;
+  --radius-card: 1.25rem;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes wa-ring { 0% { box-shadow: 0 0 0 0 rgba(21,128,61,.45); } 100% { box-shadow: 0 0 0 16px rgba(21,128,61,0); } }
+.wa-pulse { animation: wa-ring 2.2s ease-out infinite; }
