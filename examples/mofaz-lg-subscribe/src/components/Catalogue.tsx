@@ -15,7 +15,7 @@ function ProductArt({ p, big }: { p: Product; big?: boolean }) {
   return (
     <div className="relative aspect-square overflow-hidden rounded-2xl bg-soft">
       {p.image ? (
-        <img src={p.image} alt={p.name} loading="lazy" draggable={false} className="size-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
+        <img src={p.image} alt={p.name} loading="lazy" draggable={false} className="size-full object-contain p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-105" />
       ) : (
         <div className="grid size-full place-items-center transition-transform duration-500 group-hover:scale-105">
           <div className="grid aspect-square w-[58%] place-items-center rounded-[28%] bg-white shadow-[0_16px_40px_-18px_rgba(0,0,0,.35)]">
