@@ -1,4 +1,4 @@
-# MOFAZ LG Subscribe (Kipmall Bangi)
+# MOFAZZ LG Subscribe (Kipmall Bangi)
 
 A mobile-first storefront where every order button opens a pre-filled WhatsApp enquiry to `60139097196`.
 It is an enquiry and lead tool, not a payment gateway. React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide.
@@ -33,6 +33,6 @@ Deploy `dist/` to any static host (Hostinger, Netlify, Cloudflare Pages, GitHub 
 - The hero slides, "What is LG Subscribe?", "3 Benefits" and Care Service text follow the LG Malaysia LG Subscribe
   homepage. The Ohsem dates and offers are LG's own and expire: edit `SLIDES` in `src/components/Hero.tsx`.
 - Products with no monthly price on the LG listing show "Monthly price on request". Contract length is not on the
-  list page, so cards show the care or warranty period instead. FAQ answers tagged "To confirm with MOFAZ" need your
+  list page, so cards show the care or warranty period instead. FAQ answers tagged "To confirm with MOFAZZ" need your
   own confirmed terms.
 - Social buttons stay hidden until you add a link in `site.ts`. Privacy and Terms text is generic: have it reviewed.

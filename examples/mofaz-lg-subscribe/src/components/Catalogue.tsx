@@ -58,7 +58,7 @@ function ProductCard({ p, className = '' }: { p: Product; className?: string }) 
           {p.usp.slice(0, 3).map((u) => <li key={u} className="flex gap-1.5"><Check size={14} strokeWidth={2} className="mt-px shrink-0 text-brand" /><span className="line-clamp-2">{u}</span></li>)}
         </ul>
         <div className="mt-3 min-h-[3.5rem]"><Price p={p} /></div>
-        <p className="mt-2 text-xs text-mute">{p.coverage ? `Care and warranty: ${p.coverage}` : 'Subscription term: confirm with MOFAZ'}</p>
+        <p className="mt-2 text-xs text-mute">{p.coverage ? `Care and warranty: ${p.coverage}` : 'Subscription term: confirm with MOFAZZ'}</p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button onClick={() => openDetail(p)} className={`${btn.base} ${btn.line} px-3 py-2.5`}><Eye size={16} strokeWidth={1.75} />Details</button>
           <button onClick={() => openOrder(p)} className={`${btn.base} ${btn.red} px-3 py-2.5`}>Order now</button>
@@ -218,7 +218,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
           ) : items.length === 0 ? (
             <div className="rounded-[var(--radius-card)] bg-soft p-10 text-center">
               <p className="text-lg font-semibold">No product matches “{query}”.</p>
-              <p className="mt-2 text-mute">Check the model number, or ask MOFAZ. Some LG Subscribe models are not listed here yet.</p>
+              <p className="mt-2 text-mute">Check the model number, or ask MOFAZZ. Some LG Subscribe models are not listed here yet.</p>
               <a href={waUrl(`${GENERAL_MESSAGE}\nSaya cari model: ${query}`)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-5`}><MessageCircle size={18} strokeWidth={1.75} />Ask on WhatsApp</a>
             </div>
           ) : (
@@ -231,7 +231,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
             </motion.div>
           )}
         </div>
-        <Reveal><p className="mt-8 text-sm text-mute">Showing {PRODUCTS.length} of the {LG_TOTAL_PRODUCTS} products LG lists. Ask MOFAZ about the rest, or see them on the <a className="font-medium text-brand underline" href={SITE.officialUrl} target="_blank" rel="noopener noreferrer">LG Malaysia site</a>.</p></Reveal>
+        <Reveal><p className="mt-8 text-sm text-mute">Showing {PRODUCTS.length} of the {LG_TOTAL_PRODUCTS} products LG lists. Ask MOFAZZ about the rest, or see them on the <a className="font-medium text-brand underline" href={SITE.officialUrl} target="_blank" rel="noopener noreferrer">LG Malaysia site</a>.</p></Reveal>
       </Container>
     </section>
   )
@@ -251,14 +251,14 @@ export function ProductModal({ p, onClose }: { p: Product | null; onClose: () =>
             <p className="text-sm font-medium text-mute">{CATEGORIES.find((c) => c.id === x.category)!.single}</p>
             <h2 className="mt-1 text-2xl font-bold leading-snug">{x.name}</h2>
             <p className="mt-2 text-mute">Model: <span className="font-semibold text-ink">{x.model ?? 'To be confirmed'}</span></p>
-            <p className="mt-3 flex items-start gap-2 text-sm"><Ruler size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" /><span><span className="text-mute">Size: </span><span className="font-semibold">{x.size}</span>{x.sizeFrom === 'name' && <span className="block text-xs text-mute">As stated in LG's product name. Ask MOFAZ for the full dimensions.</span>}</span></p>
+            <p className="mt-3 flex items-start gap-2 text-sm"><Ruler size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" /><span><span className="text-mute">Size: </span><span className="font-semibold">{x.size}</span>{x.sizeFrom === 'name' && <span className="block text-xs text-mute">As stated in LG's product name. Ask MOFAZZ for the full dimensions.</span>}</span></p>
             <div className="mt-4"><Price p={x} /></div>
             <ul className="mt-5 space-y-2">
               {x.coverage && <li className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />Care and warranty: {x.coverage}</li>}
               {x.label && <li className="flex gap-2 text-sm font-medium"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{x.label}</li>}
               {x.usp.map((u) => <li key={u} className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{u}</li>)}
             </ul>
-            <p className="mt-5 text-xs leading-relaxed text-mute">Listed on LG Malaysia on {SITE.pricesCheckedOn}. {x.monthly ? 'Promo and regular prices can change and need eligibility checks.' : 'MOFAZ will share the monthly price on WhatsApp.'}</p>
+            <p className="mt-5 text-xs leading-relaxed text-mute">Listed on LG Malaysia on {SITE.pricesCheckedOn}. {x.monthly ? 'Promo and regular prices can change and need eligibility checks.' : 'MOFAZZ will share the monthly price on WhatsApp.'}</p>
             <div className="mt-auto flex flex-wrap gap-3 pt-6">
               <button onClick={() => { onClose(); openOrder(x) }} className={`${btn.base} ${btn.red} flex-1`}>Order now</button>
               {x.sourceUrl && <a href={x.sourceUrl} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.line}`}>LG page<ExternalLink size={16} strokeWidth={1.75} /></a>}

@@ -16,7 +16,7 @@ export type Enquiry = {
 
 export const waUrl = (text: string) => `https://wa.me/${SITE.whatsappIntl}?text=${encodeURIComponent(text)}`
 
-export const GENERAL_MESSAGE = 'Hi MOFAZ, saya berminat untuk LG Subscribe. Boleh bantu saya?'
+export const GENERAL_MESSAGE = 'Hi MOFAZZ, saya berminat untuk LG Subscribe. Boleh bantu saya?'
 
 export const enquiryFromProduct = (p: Product): Enquiry => ({
   name: '',
@@ -31,7 +31,7 @@ export const enquiryFromProduct = (p: Product): Enquiry => ({
 
 export const buildOrderMessage = (e: Enquiry) =>
   [
-    'Hi MOFAZ, saya berminat untuk LG Subscribe.',
+    'Hi MOFAZZ, saya berminat untuk LG Subscribe.',
     `Product: ${e.product}`,
     `Model: ${e.model}`,
     `Monthly Subscription: ${e.monthly}`,

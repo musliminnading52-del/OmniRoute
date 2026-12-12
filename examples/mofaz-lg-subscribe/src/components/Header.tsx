@@ -40,7 +40,7 @@ export function Header() {
           <a href="#home" className="flex items-center gap-2.5" aria-label={`${SITE.brand}, home`}>
             <span className="grid size-9 place-items-center rounded-xl bg-brand text-base font-black text-white">M</span>
             <span className="leading-none">
-              <span className="block text-lg font-extrabold tracking-tight">MOFAZ</span>
+              <span className="block text-lg font-extrabold tracking-tight">MOFAZZ</span>
               <span className="mt-0.5 hidden text-xs font-medium text-mute sm:block">LG Subscribe · Kipmall Bangi</span>
             </span>
           </a>
@@ -92,7 +92,7 @@ export function Header() {
                     onClick={(e) => { setOpen(false); if (n.cat) { e.preventDefault(); goCategory(n.cat) } }}>{n.label}</a>
                 ))}
                 <button onClick={() => { setOpen(false); goCategory('all', true) }} className="flex items-center gap-2 border-b border-beige2 py-3.5 text-left text-base font-semibold"><Search size={18} strokeWidth={1.75} />Search products</button>
-                <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center gap-2 border-b border-beige2 py-3.5 text-base font-semibold text-wa"><MessageCircle size={18} strokeWidth={1.75} />WhatsApp MOFAZ</a>
+                <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center gap-2 border-b border-beige2 py-3.5 text-base font-semibold text-wa"><MessageCircle size={18} strokeWidth={1.75} />WhatsApp MOFAZZ</a>
                 <button onClick={() => { setOpen(false); openOrder(null) }} className={`${btn.base} ${btn.red} my-4`}>Order now</button>
               </Container>
             </motion.nav>

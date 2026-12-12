@@ -1,6 +1,6 @@
 // Edit this file to change business details used everywhere on the site.
 export const SITE = {
-  brand: 'MOFAZ LG Subscribe',
+  brand: 'MOFAZZ LG Subscribe',
   subtitle: 'LG Subscribe Kipmall Bangi',
   whatsappDisplay: '013 909 7196',
   whatsappIntl: '60139097196',
@@ -10,7 +10,7 @@ export const SITE = {
   // Date the prices in products.ts were last read from the LG Malaysia listing.
   pricesCheckedOn: '11 Dec 2026',
   // Shown in the "Visit our store" section. Leave name empty to hide it.
-  agent: { name: '', role: 'Your MOFAZ LG Subscribe agent' },
+  agent: { name: '', role: 'Your MOFAZZ LG Subscribe agent' },
   directions: 'Level 2, beside Jalan-Jalan Japan',
   // Add a link to show the button in the Contact section. Empty links are hidden.
   socials: [

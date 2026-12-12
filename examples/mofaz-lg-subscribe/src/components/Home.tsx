@@ -62,7 +62,7 @@ export function HowToSubscribe() {
         </ol>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           <button onClick={() => openOrder(null)} className={`${btn.base} ${btn.red} px-10 py-4`}>Subscribe Now</button>
-          <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} px-8 py-4`}><MessageCircle size={18} strokeWidth={1.75} />WhatsApp MOFAZ</a>
+          <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} px-8 py-4`}><MessageCircle size={18} strokeWidth={1.75} />WhatsApp MOFAZZ</a>
         </div>
       </Container>
     </section>
@@ -167,7 +167,7 @@ export function CareService() {
             </motion.div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-mute">Care terms are set by LG and differ by product. Ask MOFAZ to confirm what applies to your appliance.</p>
+        <p className="mt-6 text-sm text-mute">Care terms are set by LG and differ by product. Ask MOFAZZ to confirm what applies to your appliance.</p>
       </Container>
     </section>
   )

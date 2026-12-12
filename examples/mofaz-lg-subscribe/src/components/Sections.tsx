@@ -14,7 +14,7 @@ export function Benefits() {
   return (
     <section className="bg-white py-16 sm:py-24" id="why">
       <Container>
-        <SectionHead title="Why subscribe through MOFAZ" text="Some benefits come from the LG programme and some from MOFAZ’s own assistance. Each card says which." />
+        <SectionHead title="Why subscribe through MOFAZZ" text="Some benefits come from the LG programme and some from MOFAZZ’s own assistance. Each card says which." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map((b, n) => {
             const Icon = ICONS[b.icon]
@@ -24,7 +24,7 @@ export function Benefits() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white"><Icon size={24} strokeWidth={1.75} /></span>
                   <h3 className="mt-5 text-lg font-semibold">{b.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mute">{b.text}</p>
-                  <p className="mt-4 text-xs font-medium text-mute">{b.source === 'lg' ? 'LG programme' : 'MOFAZ assistance'}</p>
+                  <p className="mt-4 text-xs font-medium text-mute">{b.source === 'lg' ? 'LG programme' : 'MOFAZZ assistance'}</p>
                 </div>
               </Reveal>
             )
@@ -43,7 +43,7 @@ export function Promotions() {
       <Container>
         <Reveal className="mb-10 max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Special LG Subscribe promotions</h2>
-          <p className="mt-3 leading-relaxed text-white/70">Promotions change without notice. Confirm the current terms with MOFAZ before you apply.</p>
+          <p className="mt-3 leading-relaxed text-white/70">Promotions change without notice. Confirm the current terms with MOFAZZ before you apply.</p>
         </Reveal>
         <div className="grid gap-5 md:grid-cols-3">
           {PROMOTIONS.map((pr, n) => {
@@ -79,7 +79,7 @@ export function Faq() {
   return (
     <section id="faq" className="bg-beige py-16 sm:py-24">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-        <SectionHead title="Questions we hear most" text="Short answers. Anything marked to confirm depends on the product, so ask MOFAZ." />
+        <SectionHead title="Questions we hear most" text="Short answers. Anything marked to confirm depends on the product, so ask MOFAZZ." />
         <div className="divide-y divide-line border-y border-line">
           {FAQ.map((f, n) => {
             const isOpen = open === n
@@ -93,7 +93,7 @@ export function Faq() {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div id={`faq-${n}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28 }} className="overflow-hidden">
-                      <p className="pb-5 text-sm leading-relaxed text-mute">{f.a}{'confirm' in f && f.confirm && <span className="ml-2 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand">To confirm with MOFAZ</span>}</p>
+                      <p className="pb-5 text-sm leading-relaxed text-mute">{f.a}{'confirm' in f && f.confirm && <span className="ml-2 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand">To confirm with MOFAZZ</span>}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -113,7 +113,7 @@ export function Shop() {
   return (
     <section id="store" className="bg-white py-16 sm:py-24">
       <Container>
-        <SectionHead title="Visit our store" text="See the appliances in person at the LG Subscribe store in KipMall Bangi, and meet the MOFAZ agent who will look after your application." />
+        <SectionHead title="Visit our store" text="See the appliances in person at the LG Subscribe store in KipMall Bangi, and meet the MOFAZZ agent who will look after your application." />
         <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
           <Reveal>
             <figure className="overflow-hidden rounded-[var(--radius-card)] bg-beige">
@@ -126,7 +126,7 @@ export function Shop() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-beige">
-              <img src={`${B}shop/agent.webp`} alt="MOFAZ LG Subscribe agent in a red MOFAZ jacket beside an LG Subscribe sign" loading="lazy" width={1024} height={1535} className="aspect-[4/3] w-full object-cover object-[50%_28%]" />
+              <img src={`${B}shop/agent.webp`} alt="MOFAZZ LG Subscribe agent in a red MOFAZZ jacket beside an LG Subscribe sign" loading="lazy" width={1024} height={1535} className="aspect-[4/3] w-full object-cover object-[50%_28%]" />
               <div className="flex flex-1 flex-col p-5">
                 {agent.name && <p className="text-lg font-bold">{agent.name}</p>}
                 <p className={agent.name ? 'text-sm text-mute' : 'text-lg font-bold'}>{agent.role}</p>
@@ -148,7 +148,7 @@ export function Contact() {
       <Container className="grid items-center gap-10 lg:grid-cols-2">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Have questions? Let’s talk on WhatsApp.</h2>
-          <p className="mt-4 max-w-md leading-relaxed text-mute">Tell MOFAZ which product you like. You get a reply with the current price, eligibility steps and installation details.</p>
+          <p className="mt-4 max-w-md leading-relaxed text-mute">Tell MOFAZZ which product you like. You get a reply with the current price, eligibility steps and installation details.</p>
           <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-7 px-8 py-4`}><MessageCircle size={20} strokeWidth={1.75} />WhatsApp {SITE.whatsappDisplay}</a>
         </Reveal>
         <Reveal delay={0.1}>
@@ -174,7 +174,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
-            <p className="text-xl font-extrabold">MOFAZ</p>
+            <p className="text-xl font-extrabold">MOFAZZ</p>
             <p className="text-sm text-white/70">LG Subscribe · Kipmall Bangi</p>
             <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold"><MessageCircle size={18} strokeWidth={1.75} />{SITE.whatsappDisplay}</a>
           </div>
@@ -188,9 +188,9 @@ export function Footer() {
           </nav>
         </div>
         <div className="mt-10 border-t border-white/15 pt-6 text-xs leading-relaxed text-white/60">
-          <p>MOFAZ is a sales and customer assistance channel. It is not the official LG corporate website. LG and product names belong to LG Electronics.</p>
+          <p>MOFAZZ is a sales and customer assistance channel. It is not the official LG corporate website. LG and product names belong to LG Electronics.</p>
           <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>© {new Date().getFullYear()} MOFAZ LG Subscribe Kipmall Bangi</span>
+            <span>© {new Date().getFullYear()} MOFAZZ LG Subscribe Kipmall Bangi</span>
             <button onClick={() => openLegal('privacy')} className="underline hover:text-white">Privacy Policy</button>
             <button onClick={() => openLegal('terms')} className="underline hover:text-white">Terms &amp; Conditions</button>
           </p>
@@ -202,9 +202,9 @@ export function Footer() {
 
 export function FloatingWhatsApp() {
   return (
-    <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" aria-label="Chat with MOFAZ on WhatsApp"
+    <a href={waUrl(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" aria-label="Chat with MOFAZZ on WhatsApp"
       className="wa-pulse fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-wa p-4 text-sm font-semibold text-white shadow-xl sm:px-5 sm:py-3.5 transition hover:bg-wa-dark sm:bottom-20 sm:right-6">
-      <MessageCircle size={22} strokeWidth={1.75} /><span className="max-sm:sr-only">WhatsApp MOFAZ</span>
+      <MessageCircle size={22} strokeWidth={1.75} /><span className="max-sm:sr-only">WhatsApp MOFAZZ</span>
     </a>
   )
 }

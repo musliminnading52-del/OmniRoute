@@ -6,7 +6,7 @@ describe('whatsapp', () => {
   const tv = PRODUCTS.find((p) => p.model === '65NU865BPSA')!
   const filled = { ...enquiryFromProduct(tv), name: 'Aisyah', phone: '012-345 6789', location: 'Bangi' }
 
-  it('builds a url to the MOFAZ number whose text decodes to the message', () => {
+  it('builds a url to the MOFAZZ number whose text decodes to the message', () => {
     const url = waUrl(buildOrderMessage(filled))
     expect(url.startsWith('https://wa.me/60139097196?text=')).toBe(true)
     const text = decodeURIComponent(url.split('?text=')[1])
