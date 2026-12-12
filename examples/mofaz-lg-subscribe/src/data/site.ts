@@ -1,14 +1,17 @@
 // Edit this file to change business details used everywhere on the site.
 export const SITE = {
-  brand: 'MOFAZ LG Subscribe',
+  brand: 'MOFAZZ LG Subscribe',
   subtitle: 'LG Subscribe Kipmall Bangi',
   whatsappDisplay: '013 909 7196',
   whatsappIntl: '60139097196',
-  location: 'KipMall Bangi, Malaysia',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=KIPMall+Bangi',
+  location: 'Lot L2-33A, Level 2, KipMall Bangi, Malaysia',
+  mapsUrl: 'https://share.google/oZV802H7tNVohTDci',
   officialUrl: 'https://www.lg.com/my/lg-subscribe/',
   // Date the prices in products.ts were last read from the LG Malaysia listing.
   pricesCheckedOn: '11 Dec 2026',
+  // Shown in the "Visit our store" section. Leave name empty to hide it.
+  agent: { name: '', role: 'Your MOFAZZ LG Subscribe agent' },
+  directions: 'Level 2, beside Jalan-Jalan Japan',
   // Add a link to show the button in the Contact section. Empty links are hidden.
   socials: [
     { label: 'Facebook', href: '' },
@@ -16,3 +19,6 @@ export const SITE = {
     { label: 'TikTok', href: '' },
   ],
 }
+
+// Number of products LG lists on its all-products page when the data was read.
+export const LG_TOTAL_PRODUCTS = 71

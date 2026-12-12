@@ -6,7 +6,7 @@ describe('whatsapp', () => {
   const tv = PRODUCTS.find((p) => p.model === '65NU865BPSA')!
   const filled = { ...enquiryFromProduct(tv), name: 'Aisyah', phone: '012-345 6789', location: 'Bangi' }
 
-  it('builds a url to the MOFAZ number whose text decodes to the message', () => {
+  it('builds a url to the MOFAZZ number whose text decodes to the message', () => {
     const url = waUrl(buildOrderMessage(filled))
     expect(url.startsWith('https://wa.me/60139097196?text=')).toBe(true)
     const text = decodeURIComponent(url.split('?text=')[1])
@@ -22,9 +22,16 @@ describe('whatsapp', () => {
     expect(validateEnquiry({ ...filled, phone: '+60 13 909 7196' }).phone).toBeUndefined()
   })
 
-  it('placeholder products produce an enquiry without a fake model or price', () => {
-    const e = enquiryFromProduct(PRODUCTS.find((p) => !p.verified)!)
-    expect(e.model).toBe('To be confirmed')
+  it('every product has key selling points and a size', () => {
+    for (const p of PRODUCTS) {
+      expect(p.usp.length, p.model).toBeGreaterThan(0)
+      expect(p.size.trim(), p.model).not.toBe('')
+    }
+  })
+
+  it('products without a listed price say so instead of inventing one', () => {
+    const e = enquiryFromProduct(PRODUCTS.find((p) => !p.monthly)!)
+    expect(e.model).toMatch(/\S/)
     expect(e.monthly).toBe('Monthly price on request')
   })
 })
