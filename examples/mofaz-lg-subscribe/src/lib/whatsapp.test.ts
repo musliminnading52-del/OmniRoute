@@ -29,6 +29,13 @@ describe('whatsapp', () => {
     }
   })
 
+  it('monthly prices are plausible and promo prices sit below the regular price', () => {
+    for (const p of PRODUCTS) {
+      if (p.monthly) expect(p.monthly, p.model).toBeLessThanOrEqual(400) // RM3,000 once slipped in: that was a purchase price
+      if (p.monthly && p.regularMonthly) expect(p.monthly, p.model).toBeLessThan(p.regularMonthly)
+    }
+  })
+
   it('products without a listed price say so instead of inventing one', () => {
     const e = enquiryFromProduct(PRODUCTS.find((p) => !p.monthly)!)
     expect(e.model).toMatch(/\S/)

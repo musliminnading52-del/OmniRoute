@@ -8,7 +8,7 @@ export const SITE = {
   mapsUrl: 'https://share.google/oZV802H7tNVohTDci',
   officialUrl: 'https://www.lg.com/my/lg-subscribe/',
   // Date the prices in products.ts were last read from the LG Malaysia listing.
-  pricesCheckedOn: '11 Dec 2026',
+  pricesCheckedOn: '16 Dec 2026',
   // Shown in the "Visit our store" section. Leave name empty to hide it.
   agent: { name: '', role: 'Your MOFAZZ LG Subscribe agent' },
   directions: 'Level 2, beside Jalan-Jalan Japan',

@@ -25,7 +25,7 @@ Deploy `dist/` to any static host (Hostinger, Netlify, Cloudflare Pages, GitHub 
 ## About the data
 
 - `src/data/products.ts` holds 60 products with prices, care periods and photos, read from the LG Malaysia
-  LG Subscribe listing (https://www.lg.com/my/lg-subscribe/all/) on 11 Dec 2026. LG lists 71. The other 11 sit behind
+  LG Subscribe listing (https://www.lg.com/my/lg-subscribe/all/) on 16 Dec 2026. LG lists 71. The other 11 sit behind
   the site's "View more" button, which could not be loaded automatically (LG blocks automated browsers). Add them to
   `products.ts` by hand, or ask for another data pull.
 - Product photos, the hero banners and the benefit images in `public/` were copied from the LG Malaysia site at the
