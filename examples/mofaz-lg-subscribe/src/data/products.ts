@@ -131,6 +131,14 @@ const BASE: BaseProduct[] = [
 
 export const PRODUCTS: Product[] = BASE.map((p) => ({ ...p, ...DETAILS[p.id] }))
 
+// What the customer pays in the first 12 months: the promo price for its months, then the regular price.
+export const first12 = (p: Product) => {
+  if (!p.monthly) return null
+  const promo = Math.min(p.regularMonthly && p.promoMonths ? p.promoMonths : 12, 12)
+  const total = p.monthly * promo + (p.regularMonthly ?? p.monthly) * (12 - promo)
+  return { total, avg: Math.round(total / 12) }
+}
+
 export const priceLine = (p: Product) =>
   p.monthly ? `RM ${p.monthly} / month` : 'Monthly price on request'
 

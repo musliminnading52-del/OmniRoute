@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PRODUCTS } from '../data/products'
+import { first12, PRODUCTS } from '../data/products'
 import { buildOrderMessage, enquiryFromProduct, validateEnquiry, waUrl } from './whatsapp'
 
 describe('whatsapp', () => {
@@ -34,6 +34,15 @@ describe('whatsapp', () => {
       if (p.monthly) expect(p.monthly, p.model).toBeLessThanOrEqual(400) // RM3,000 once slipped in: that was a purchase price
       if (p.monthly && p.regularMonthly) expect(p.monthly, p.model).toBeLessThan(p.regularMonthly)
     }
+  })
+
+  it('first 12 months total = promo months at the promo price, the rest at the regular price', () => {
+    const byModel = (m: string) => PRODUCTS.find((p) => p.model === m)!
+    expect(first12(byModel('65NU865BPSA'))).toEqual({ total: 40 * 9 + 80 * 3, avg: 50 }) // 9 promo months
+    expect(first12(byModel('GC-B257KLJR'))).toEqual({ total: 43 * 12, avg: 43 }) // promo runs all 12 months
+    expect(first12(byModel('A9X-RSTEAM'))).toEqual({ total: 30 * 7 + 130 * 5, avg: 72 }) // short 7-month promo
+    expect(first12(byModel('TX2522AT9GR'))).toEqual({ total: 100 * 12, avg: 100 }) // no promo
+    expect(first12(byModel('STAGE301'))).toBeNull() // no price on LG
   })
 
   it('products without a listed price say so instead of inventing one', () => {

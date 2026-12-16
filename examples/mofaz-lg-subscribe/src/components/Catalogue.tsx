@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, ExternalLink, Eye, LayoutGrid, MessageCircle, Rows3, Ruler, Search } from 'lucide-react'
-import { CATEGORIES, PRODUCTS, priceLine, promoLine, type CategoryId, type Product } from '../data/products'
+import { CATEGORIES, first12, PRODUCTS, priceLine, promoLine, type CategoryId, type Product } from '../data/products'
 import { LG_TOTAL_PRODUCTS, SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
@@ -31,6 +31,7 @@ function ProductArt({ p, big }: { p: Product; big?: boolean }) {
 
 function Price({ p }: { p: Product }) {
   if (!p.monthly) return <p className="text-base font-semibold text-ink">Monthly price on request</p>
+  const t = first12(p)
   return (
     <div>
       <p className="flex items-baseline gap-2">
@@ -39,6 +40,11 @@ function Price({ p }: { p: Product }) {
         {p.regularMonthly && <span className="text-sm text-mute line-through">RM {p.regularMonthly}</span>}
       </p>
       <p className="mt-0.5 text-xs text-mute">{promoLine(p)}</p>
+      {t && (
+        <p className="mt-2 rounded-lg bg-brand/10 px-2.5 py-1.5 text-xs font-semibold text-ink">
+          First 12 months: RM {t.total.toLocaleString('en-MY')} <span className="font-normal text-mute">(about RM {t.avg} / month)</span>
+        </p>
+      )}
     </div>
   )
 }
@@ -57,9 +63,9 @@ function ProductCard({ p, className = '' }: { p: Product; className?: string }) 
         <ul className="mt-2 min-h-[4.5rem] space-y-1 text-xs text-mute" aria-label="Key features">
           {p.usp.slice(0, 3).map((u) => <li key={u} className="flex gap-1.5"><Check size={14} strokeWidth={2} className="mt-px shrink-0 text-brand" /><span className="line-clamp-2">{u}</span></li>)}
         </ul>
-        <div className="mt-3 min-h-[3.5rem]"><Price p={p} /></div>
+        <div className="mt-3 min-h-[6.5rem]"><Price p={p} /></div>
         <p className="mt-2 text-xs text-mute">{p.coverage ? `Care and warranty: ${p.coverage}` : 'Subscription term: confirm with MOFAZZ'}</p>
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
           <button onClick={() => openDetail(p)} className={`${btn.base} ${btn.line} px-3 py-2.5`}><Eye size={16} strokeWidth={1.75} />Details</button>
           <button onClick={() => openOrder(p)} className={`${btn.base} ${btn.red} px-3 py-2.5`}>Order now</button>
         </div>

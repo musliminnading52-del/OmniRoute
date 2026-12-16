@@ -1,5 +1,5 @@
 import { SITE } from '../data/site'
-import { priceLine, promoLine, type Product } from '../data/products'
+import { first12, priceLine, promoLine, type Product } from '../data/products'
 
 export const DURATIONS = ['Not sure yet, please advise', '3 years', '5 years', '7 years'] as const
 
@@ -23,7 +23,7 @@ export const enquiryFromProduct = (p: Product): Enquiry => ({
   phone: '',
   product: p.name,
   model: p.model,
-  monthly: [priceLine(p), promoLine(p)].filter(Boolean).join(' (') + (promoLine(p) ? ')' : ''),
+  monthly: [priceLine(p), promoLine(p)].filter(Boolean).join(' (') + (promoLine(p) ? ')' : '') + (first12(p) ? `. First 12 months: RM ${first12(p)!.total}` : ''),
   duration: DURATIONS[0],
   location: '',
   note: '',
