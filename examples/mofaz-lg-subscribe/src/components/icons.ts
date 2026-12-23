@@ -1,21 +1,25 @@
 import {
-  Brush, Coins, Droplets, Fan, Layers, MessageCircle, Package, Refrigerator, Search, Shirt, ShieldCheck,
-  SlidersHorizontal, Sparkles, Speaker, Truck, Tv, UserCheck, WashingMachine, Wind, Wrench, type LucideIcon,
+  Armchair, Brush, Coins, Droplets, Fan, Layers, MessageCircle, Microwave, Refrigerator, Search, Shirt, ShieldCheck,
+  SlidersHorizontal, Sparkles, Speaker, Truck, Tv, UserCheck, Utensils, Volume2, WashingMachine, Waves, Wind, Wrench, type LucideIcon,
 } from 'lucide-react'
 import type { CategoryId } from '../data/products'
 
 export const CATEGORY_ICON: Record<CategoryId, LucideIcon> = {
   refrigerators: Refrigerator,
-  'washing-machines': WashingMachine,
+  'washer-dryers': WashingMachine,
   washtower: Layers,
-  'air-conditioners': Fan,
+  'residential-air-conditioners': Fan,
   'water-purifiers': Droplets,
   'air-purifiers': Wind,
   tvs: Tv,
   soundbars: Speaker,
+  'portable-speakers': Volume2,
   'vacuum-cleaners': Brush,
   styler: Shirt,
-  others: Package,
+  dehumidifiers: Waves,
+  dishwashers: Utensils,
+  'microwave-ovens': Microwave,
+  'massage-chairs': Armchair,
 }
 
 export const ICONS: Record<string, LucideIcon> = {

@@ -1,2 +1,5 @@
 node_modules
 dist
+.netlify
+dist-test
+release

@@ -1,5 +1,6 @@
 import { SITE } from '../data/site'
-import { priceLine, promoLine, type Product } from '../data/products'
+import type { Product } from '../data/products'
+import { headline, planLine, thenLine } from '../data/pricing'
 
 export const DURATIONS = ['Not sure yet, please advise', '3 years', '5 years', '7 years'] as const
 
@@ -16,14 +17,21 @@ export type Enquiry = {
 
 export const waUrl = (text: string) => `https://wa.me/${SITE.whatsappIntl}?text=${encodeURIComponent(text)}`
 
-export const GENERAL_MESSAGE = 'Hi MOFAZ, saya berminat untuk LG Subscribe. Boleh bantu saya?'
+export const GENERAL_MESSAGE = 'Hi MOFAZZ, saya berminat untuk LG Subscribe. Boleh bantu saya?'
+
+const monthlyText = (p: Product) => {
+  const h = headline(p)
+  if (!h) return 'Monthly price on request'
+  const first = h.months ? `RM ${h.price} / month for the first ${h.months} months` : `RM ${h.price} / month`
+  return [first, thenLine(h), planLine(h) && `(${planLine(h)})`].filter(Boolean).join(', ').replace(', (', ' (') + `. First 12 months: RM ${h.total12}`
+}
 
 export const enquiryFromProduct = (p: Product): Enquiry => ({
   name: '',
   phone: '',
   product: p.name,
-  model: p.model ?? 'To be confirmed',
-  monthly: [priceLine(p), promoLine(p)].filter(Boolean).join(' (') + (promoLine(p) ? ')' : ''),
+  model: p.model,
+  monthly: monthlyText(p),
   duration: DURATIONS[0],
   location: '',
   note: '',
@@ -31,7 +39,7 @@ export const enquiryFromProduct = (p: Product): Enquiry => ({
 
 export const buildOrderMessage = (e: Enquiry) =>
   [
-    'Hi MOFAZ, saya berminat untuk LG Subscribe.',
+    'Hi MOFAZZ, saya berminat untuk LG Subscribe.',
     `Product: ${e.product}`,
     `Model: ${e.model}`,
     `Monthly Subscription: ${e.monthly}`,

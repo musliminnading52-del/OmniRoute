@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 
 export const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 2xl:max-w-[1440px] ${className}`}>{children}</div>
 )
 
 // One quiet entrance for section headings and blocks; motion is switched off by MotionConfig for reduced-motion users.
@@ -27,7 +27,7 @@ export const SectionHead = ({ title, text }: { title: string; text?: string }) =
 )
 
 export const btn = {
-  base: 'inline-flex items-center whitespace-nowrap justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 active:scale-[.98] disabled:opacity-50',
+  base: 'press inline-flex items-center whitespace-nowrap justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 active:scale-[.98] disabled:opacity-50',
   red: 'bg-brand text-white hover:bg-brand-dark',
   wa: 'bg-wa text-white hover:bg-wa-dark',
   line: 'border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white',
