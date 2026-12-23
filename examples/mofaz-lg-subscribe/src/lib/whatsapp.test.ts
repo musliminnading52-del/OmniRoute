@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { first12, PRODUCTS } from '../data/products'
+import { PRODUCTS } from '../data/products'
+import { byCheapest, headline } from '../data/pricing'
 import { buildOrderMessage, enquiryFromProduct, validateEnquiry, waUrl } from './whatsapp'
 
 describe('whatsapp', () => {
@@ -29,20 +30,44 @@ describe('whatsapp', () => {
     }
   })
 
-  it('monthly prices are plausible and promo prices sit below the regular price', () => {
+  it('monthly prices are plausible and a promo price sits below the regular price', () => {
     for (const p of PRODUCTS) {
-      if (p.monthly) expect(p.monthly, p.model).toBeLessThanOrEqual(400) // RM3,000 once slipped in: that was a purchase price
-      if (p.monthly && p.regularMonthly) expect(p.monthly, p.model).toBeLessThan(p.regularMonthly)
+      const h = headline(p)
+      if (!h) continue
+      expect(h.price, p.model).toBeLessThanOrEqual(400) // RM3,000 once slipped in: that was a purchase price
+      expect(h.price, p.model).toBeLessThanOrEqual(h.regular)
     }
   })
 
-  it('first 12 months total = promo months at the promo price, the rest at the regular price', () => {
-    const byModel = (m: string) => PRODUCTS.find((p) => p.model === m)!
-    expect(first12(byModel('65NU865BPSA'))).toEqual({ total: 40 * 9 + 80 * 3, avg: 50 }) // 9 promo months
-    expect(first12(byModel('GC-B257KLJR'))).toEqual({ total: 43 * 12, avg: 43 }) // promo runs all 12 months
-    expect(first12(byModel('A9X-RSTEAM'))).toEqual({ total: 30 * 7 + 130 * 5, avg: 72 }) // short 7-month promo
-    expect(first12(byModel('TX2522AT9GR'))).toEqual({ total: 100 * 12, avg: 100 }) // no promo
-    expect(first12(byModel('STAGE301'))).toBeNull() // no price on LG
+  const byModel = (m: string) => PRODUCTS.find((p) => p.model === m)!
+  const D = (s: string) => new Date(`${s}T12:00:00`)
+
+  it('picks the cheapest first-12-month offer: RM8 for 12 months on the WD516AN purifier', () => {
+    const h = headline(byModel('WD516AN'), D('2026-12-23'))!
+    expect(h).toMatchObject({ price: 8, months: 12, regular: 70, plan: '7-year plan', total12: 96 })
+    expect(h.service).toMatch(/Self Service/)
+  })
+
+  it('ignores an offer after its last day and falls back to the next best price', () => {
+    const tv = byModel('50NU865BPSA')
+    expect(headline(tv, D('2026-12-30'))!.price).toBe(30) // 50% off first 9 months, valid to 31 Dec
+    const after = headline(tv, D('2027-01-02'))!
+    expect(after.price).toBeGreaterThan(30)
+    expect(after.label).toBeNull()
+    expect(headline(byModel('WD516AN'), D('2027-04-02'))!).toMatchObject({ price: 70, label: null }) // Q1 promo over
+  })
+
+  it('first 12 months = promo months at the promo price, the rest at the regular price', () => {
+    const h = headline(byModel('50NU865BPSA'), D('2026-12-30'))!
+    expect(h.total12).toBe(30 * 9 + 60 * 3)
+    expect(headline(byModel('A9X-RSTEAM'))).toMatchObject({ price: 30, regular: 130, months: 7, total12: 30 * 7 + 130 * 5 }) // LG-only price
+    expect(headline(byModel('STAGE301'))).toBeNull()
+  })
+
+  it('sorts the cheapest first-year cost first and unpriced products last', () => {
+    const sorted = [...PRODUCTS].sort(byCheapest(D('2026-12-23')))
+    expect(headline(sorted[0], D('2026-12-23'))!.total12).toBeLessThanOrEqual(headline(sorted[1], D('2026-12-23'))!.total12)
+    expect(headline(sorted[sorted.length - 1], D('2026-12-23'))).toBeNull()
   })
 
   it('products without a listed price say so instead of inventing one', () => {

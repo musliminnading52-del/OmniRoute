@@ -2,21 +2,32 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useActions } from '../ctx'
+import { CATEGORIES, PRODUCTS } from '../data/products'
+import { byCheapest, fromPrices, headline } from '../data/pricing'
+import { SITE } from '../data/site'
 import { btn, Container } from './ui'
 
 const B = import.meta.env.BASE_URL
-// Slides follow the LG Malaysia LG Subscribe homepage banners. Dates and offers are LG's: edit or remove when they end.
+// The first slide shows today's cheapest deal, worked out from the live prices, so it never goes stale.
+const BEST = [...PRODUCTS].sort(byCheapest())[0]
+const BEST_H = headline(BEST)!
+const FROM = fromPrices(PRODUCTS)
+const cheapText = (['water-purifiers', 'refrigerators', 'washer-dryers', 'air-purifiers'] as const)
+  .filter((c) => FROM[c] !== undefined)
+  .map((c) => `${CATEGORIES.find((x) => x.id === c)!.label.toLowerCase()} from RM${FROM[c]}`)
+  .join(', ')
 const SLIDES = [
-  { id: 'yearend', bg: '#000', light: false, title: 'Ohsem Year End Promo', text: '1st December 2026 – 16th December 2026' },
-  { id: 'online', bg: '#f1ede6', light: true, title: 'LG Subscribe Just Got Easier', text: 'Now available online. No hassle. Just click & subscribe!' },
-  { id: '50', bg: '#e6e1d6', light: true, title: 'OHSEM 50% - For New & Existing Customers!', text: 'Sign up for a new LG Subscribe™ product and enjoy 50% off your monthly subscription for the first 9 months.' },
-  { id: 'tradein', bg: '#e6e1d6', light: true, title: 'OHSEM Trade-In Program', text: 'Trade in your old water purifier or air purifier from eligible selected brands for a brand-new LG PuriCare™ and enjoy 50% off your subscription for the first 12 months.' },
-  { id: 'thinq', bg: '#ea2a22', light: false, title: 'Manage your subscription hassle-free with LG ThinQ App!', text: 'Track deliveries, manage your subscription, customize your care service, and check payments history.' },
+  {
+    id: 'online', bg: '#f1ede6', light: true, cta: 'cheapest',
+    title: `RM${BEST_H.price} a month${BEST_H.months ? ` for the first ${BEST_H.months} months` : ''}`,
+    text: `Our cheapest LG Subscribe deal. Monthly prices: ${cheapText}. Promotions valid ${SITE.promoPeriod}.`,
+  },
+  { id: 'thinq', bg: '#ea2a22', light: false, cta: 'order', title: 'Manage your subscription hassle-free with LG ThinQ App!', text: 'Track deliveries, manage your subscription, customize your care service, and check payments history.' },
 ] as const
 const SLIDE_MS = 7000
 
 export function Hero() {
-  const { openOrder } = useActions()
+  const { openOrder, goCategory } = useActions()
   const [i, setI] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [hover, setHover] = useState(false)
@@ -42,7 +53,7 @@ export function Hero() {
           onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 60) go(info.offset.x < 0 ? 1 : -1) }}
           className="relative touch-pan-y">
           <picture>
-            <source media="(max-width: 767px)" srcSet={`${B}lg/promo-${s.id === 'yearend' ? 'yearend' : s.id}-m.jpg`} />
+            <source media="(max-width: 767px)" srcSet={`${B}lg/promo-${s.id}-m.jpg`} />
             <img src={`${B}lg/promo-${s.id}.jpg`} alt="" draggable={false} fetchPriority="high"
               className="block h-auto w-full select-none md:h-[560px] md:object-cover md:object-[85%_center] lg:h-auto lg:max-h-[640px] lg:min-h-[480px]" />
           </picture>
@@ -51,7 +62,7 @@ export function Hero() {
               <div className={`max-w-xl ${ink}`}>
                 <h1 className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">{s.title}</h1>
                 <p className="mt-3 text-base opacity-90 sm:text-lg">{s.text}</p>
-                <button onClick={() => openOrder(null)} className={`${btn.base} ${btn.red} mt-6 px-7 py-3.5`}>Subscribe Now</button>
+                <button onClick={() => (s.cta === 'cheapest' ? goCategory('all') : openOrder(null))} className={`${btn.base} ${btn.red} mt-6 px-7 py-3.5`}>{s.cta === 'cheapest' ? 'See the cheapest deals' : 'Subscribe Now'}</button>
               </div>
             </Container>
           </div>

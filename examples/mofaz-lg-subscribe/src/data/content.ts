@@ -17,29 +17,6 @@ export const STEPS = [
   { icon: 'truck', title: 'Delivery and installation', text: 'Proceed with the approved subscription and installation arrangements.' },
 ] as const
 
-// Promotions point at a product id in products.ts; the price comes from that product.
-// None of these are guaranteed to be active: "period" is shown to customers as-is.
-export const PROMOTIONS = [
-  {
-    productId: '50nu865bpsa',
-    title: 'RM10 off monthly on LG NANO TVs',
-    period: 'End date not published. Confirm with MOFAZZ.',
-    terms: 'Per the LG Malaysia listing: RM10 off monthly with 2 new LG subscriptions. Promo price applies to the first 9 months only.',
-  },
-  {
-    productId: 'gc-b257kljr',
-    title: 'RM10 off monthly on the 664L fridge',
-    period: 'End date not published. Confirm with MOFAZZ.',
-    terms: 'Per the LG Malaysia listing: RM10 off monthly with 2 new LG subscriptions. Promo price applies to the first 12 months only.',
-  },
-  {
-    productId: 'fx1411r5wr',
-    title: 'RM10 off monthly on front load washers',
-    period: 'End date not published. Confirm with MOFAZZ.',
-    terms: 'Per the LG Malaysia listing: RM10 off monthly with 2 new LG subscriptions. Promo price applies to the first 12 months only.',
-  },
-]
-
 export const FAQ = [
   { q: 'What is LG Subscribe?', a: 'LG Subscribe is LG Malaysia’s programme for paying a monthly fee for selected LG appliances instead of buying them outright. MOFAZZ is a sales and customer assistance channel that helps you enquire and apply.' },
   { q: 'How does monthly subscription work?', a: 'Each product shows a monthly price. Some products have a promo price for the first few months, then the regular monthly price applies. The exact amounts are shown on every product card.' },

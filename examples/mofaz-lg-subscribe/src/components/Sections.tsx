@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { BENEFITS, FAQ, PROMOTIONS } from '../data/content'
-import { PRODUCTS, CATEGORIES, priceLine, promoLine } from '../data/products'
+import { BENEFITS, FAQ } from '../data/content'
+import { PRODUCTS, CATEGORIES, type Product } from '../data/products'
+import { byCheapest, headline, niceDate, offerLine, planLine, thenLine } from '../data/pricing'
 import { SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
@@ -36,30 +37,45 @@ export function Benefits() {
   )
 }
 
+// The three cheapest deals, one per category, picked from the live prices: they change as offers end.
 export function Promotions() {
   const { openOrder, goCategory } = useActions()
+  const deals = useMemo(() => {
+    const seen = new Set<string>()
+    const out: Product[] = []
+    for (const p of [...PRODUCTS].sort(byCheapest())) {
+      if (!headline(p)?.plan || seen.has(p.category)) continue
+      seen.add(p.category)
+      out.push(p)
+      if (out.length === 3) break
+    }
+    return out
+  }, [])
   return (
     <section id="promotions" className="bg-ink py-20 text-white">
       <Container>
         <Reveal className="mb-10 max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Special LG Subscribe promotions</h2>
-          <p className="mt-3 leading-relaxed text-white/70">Promotions change without notice. Confirm the current terms with MOFAZZ before you apply.</p>
+          <p className="mt-3 leading-relaxed text-white/70">The cheapest deals right now. Promotions change without notice, so confirm the current terms with MOFAZZ before you apply.</p>
         </Reveal>
         <div className="grid gap-5 md:grid-cols-3">
-          {PROMOTIONS.map((pr, n) => {
-            const p = PRODUCTS.find((x) => x.id === pr.productId)
-            if (!p) return null
+          {deals.map((p, n) => {
+            const h = headline(p)!
+            const cat = CATEGORIES.find((c) => c.id === p.category)!
             return (
-              <Reveal key={pr.productId} delay={n * 0.08}>
+              <Reveal key={p.id} delay={n * 0.08}>
                 <div className="flex h-full flex-col rounded-[var(--radius-card)] bg-white p-5 text-ink">
                   <div className="flex items-center gap-4">
-                    <div className="grid size-20 shrink-0 place-items-center rounded-2xl bg-soft"><span className="text-xs font-bold text-brand">{CATEGORIES.find((c) => c.id === p.category)!.single}</span></div>
-                    <div><h3 className="font-semibold leading-snug">{pr.title}</h3><p className="mt-1 text-xs text-mute">{p.model}</p></div>
+                    <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-soft">
+                      {p.image ? <img src={p.image} alt="" loading="lazy" className="size-full object-contain p-1 mix-blend-multiply" /> : <span className="text-xs font-bold text-brand">{cat.single}</span>}
+                    </div>
+                    <div><h3 className="font-semibold leading-snug">{p.name}</h3><p className="mt-1 text-xs text-mute">{p.model}</p></div>
                   </div>
-                  <p className="mt-5 text-3xl font-extrabold text-brand">{priceLine(p)}</p>
-                  <p className="text-xs text-mute">{promoLine(p)}</p>
-                  <p className="mt-4 text-sm font-medium">{pr.period}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-mute">{pr.terms}</p>
+                  <p className="mt-5 text-4xl font-extrabold text-brand">RM {h.price}<span className="text-base font-medium text-mute"> / month</span></p>
+                  <p className="text-sm font-semibold">{offerLine(h)}</p>
+                  <p className="text-xs text-mute">{[thenLine(h), planLine(h)].filter(Boolean).join(' · ')}</p>
+                  <p className="mt-4 text-sm font-medium">{h.until ? `Valid until ${niceDate(h.until)}.` : 'Confirm the end date with MOFAZZ.'}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-mute">Subject to an eligibility check and LG Subscribe terms. First 12 months: RM {h.total12.toLocaleString('en-MY')} in total.</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-5">
                     <button onClick={() => openOrder(p)} className={`${btn.base} ${btn.wa} flex-1 px-4 py-2.5`}><MessageCircle size={16} strokeWidth={1.75} />Enquire</button>
                     <button onClick={() => goCategory(p.category)} className={`${btn.base} ${btn.line} px-4 py-2.5`}>View range</button>

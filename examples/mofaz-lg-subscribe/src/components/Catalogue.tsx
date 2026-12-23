@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, ExternalLink, Eye, LayoutGrid, MessageCircle, Rows3, Ruler, Search } from 'lucide-react'
-import { CATEGORIES, first12, PRODUCTS, priceLine, promoLine, type CategoryId, type Product } from '../data/products'
+import { CATEGORIES, PRODUCTS, type CategoryId, type Product } from '../data/products'
+import { byCheapest, headline, offerLine, planLine, thenLine } from '../data/pricing'
 import { LG_TOTAL_PRODUCTS, SITE } from '../data/site'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
@@ -11,6 +12,8 @@ import { btn, Container, Dialog, Reveal, SectionHead } from './ui'
 const norm = (s: string) => s.toLowerCase().replace(/[\s\-_.]/g, '')
 
 function ProductArt({ p, big }: { p: Product; big?: boolean }) {
+  const h = headline(p)
+  const tag = h?.plan ? h.label : p.label // priced from the price list: show its offer, else LG's own label
   return (
     <div className="relative aspect-square overflow-hidden rounded-2xl bg-soft">
       {p.image ? (
@@ -22,29 +25,29 @@ function ProductArt({ p, big }: { p: Product; big?: boolean }) {
           </div>
         </div>
       )}
-      {p.label && (
-        <span className={`absolute left-3 top-3 max-w-[85%] rounded-full bg-white px-3 py-1 font-semibold text-brand shadow-sm ${big ? 'text-sm' : 'text-xs'}`}>{p.label}</span>
+      {tag && (
+        <span className={`absolute left-3 top-3 max-w-[85%] rounded-full bg-white px-3 py-1 font-semibold text-brand shadow-sm ${big ? 'text-sm' : 'text-xs'}`}>{tag}</span>
       )}
     </div>
   )
 }
 
 function Price({ p }: { p: Product }) {
-  if (!p.monthly) return <p className="text-base font-semibold text-ink">Monthly price on request</p>
-  const t = first12(p)
+  const h = headline(p)
+  if (!h) return <p className="text-base font-semibold text-ink">Monthly price on request</p>
+  const promo = h.price < h.regular || h.months === null
   return (
     <div>
-      <p className="flex items-baseline gap-2">
-        <span className="text-2xl font-extrabold tracking-tight text-brand">RM {p.monthly}</span>
+      <p className="flex flex-wrap items-baseline gap-x-2">
+        <span className="text-3xl font-extrabold tracking-tight text-brand">RM {h.price}</span>
         <span className="text-sm font-medium text-mute">/ month</span>
-        {p.regularMonthly && <span className="text-sm text-mute line-through">RM {p.regularMonthly}</span>}
+        {h.price < h.regular && h.months !== null && <span className="text-sm text-mute line-through">RM {h.regular}</span>}
       </p>
-      <p className="mt-0.5 text-xs text-mute">{promoLine(p)}</p>
-      {t && (
-        <p className="mt-2 rounded-lg bg-brand/10 px-2.5 py-1.5 text-xs font-semibold text-ink">
-          First 12 months: RM {t.total.toLocaleString('en-MY')} <span className="font-normal text-mute">(about RM {t.avg} / month)</span>
-        </p>
-      )}
+      {promo && offerLine(h) && <p className="text-sm font-semibold text-ink">{offerLine(h)}</p>}
+      <p className="mt-0.5 text-xs text-mute">{[thenLine(h), planLine(h)].filter(Boolean).join(' · ')}</p>
+      <p className="mt-2 rounded-lg bg-brand/10 px-2.5 py-1.5 text-xs font-semibold text-ink">
+        First 12 months: RM {h.total12.toLocaleString('en-MY')} <span className="font-normal text-mute">(about RM {h.avg12} / month)</span>
+      </p>
     </div>
   )
 }
@@ -63,8 +66,8 @@ function ProductCard({ p, className = '' }: { p: Product; className?: string }) 
         <ul className="mt-2 min-h-[4.5rem] space-y-1 text-xs text-mute" aria-label="Key features">
           {p.usp.slice(0, 3).map((u) => <li key={u} className="flex gap-1.5"><Check size={14} strokeWidth={2} className="mt-px shrink-0 text-brand" /><span className="line-clamp-2">{u}</span></li>)}
         </ul>
-        <div className="mt-3 min-h-[6.5rem]"><Price p={p} /></div>
-        <p className="mt-2 text-xs text-mute">{p.coverage ? `Care and warranty: ${p.coverage}` : 'Subscription term: confirm with MOFAZZ'}</p>
+        <div className="mt-3 min-h-[8.5rem]"><Price p={p} /></div>
+        {!headline(p)?.plan && <p className="mt-2 text-xs text-mute">{p.coverage ? `Care and warranty: ${p.coverage}` : 'Subscription term: confirm with MOFAZZ'}</p>}
         <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
           <button onClick={() => openDetail(p)} className={`${btn.base} ${btn.line} px-3 py-2.5`}><Eye size={16} strokeWidth={1.75} />Details</button>
           <button onClick={() => openOrder(p)} className={`${btn.base} ${btn.red} px-3 py-2.5`}>Order now</button>
@@ -165,13 +168,15 @@ function Slider({ items }: { items: Product[] }) {
 export function Catalogue({ category, setCategory }: { category: CategoryId | 'all'; setCategory: (c: CategoryId | 'all') => void }) {
   const [query, setQuery] = useState('')
   const [view, setView] = useState<'slide' | 'grid'>('slide')
+  const [sort, setSort] = useState<'cheapest' | 'default'>('cheapest')
   const [loading, setLoading] = useState(true)
   useEffect(() => { const t = setTimeout(() => setLoading(false), 450); return () => clearTimeout(t) }, [])
 
   const items = useMemo(() => {
     const q = norm(query)
-    return PRODUCTS.filter((p) => (category === 'all' || p.category === category) && (!q || norm(`${p.name}${p.model ?? ''}${p.label ?? ''}`).includes(q)))
-  }, [category, query])
+    const list = PRODUCTS.filter((p) => (category === 'all' || p.category === category) && (!q || norm(`${p.name}${p.model ?? ''}${p.label ?? ''}`).includes(q)))
+    return sort === 'cheapest' ? [...list].sort(byCheapest()) : list
+  }, [category, query, sort])
   const count = (c: CategoryId) => PRODUCTS.filter((p) => p.category === c).length
 
   const chip = (active: boolean) => `press flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-medium transition ${active ? 'border-brand bg-brand/10 text-ink' : 'border-line bg-white hover:border-ink'}`
@@ -187,7 +192,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
   return (
     <section id="catalogue" className="bg-white py-16 sm:py-24">
       <Container>
-        <SectionHead title="All LG Subscribe Products" text={`Photos and prices come from the LG Malaysia listing, read on ${SITE.pricesCheckedOn}. They can change. Tap Order now to enquire on WhatsApp.`} />
+        <SectionHead title="All LG Subscribe Products" text={`Prices shown are the cheapest way to pay in the first 12 months, with LG Subscribe promotions valid ${SITE.promoPeriod}. Tap Order now to enquire on WhatsApp.`} />
 
         <div ref={tabs} className="no-scrollbar relative -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 [mask-image:linear-gradient(to_right,#000_92%,transparent)] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 md:[mask-image:none]" role="tablist" aria-label="Product categories">
           <button role="tab" aria-selected={category === 'all'} onClick={() => setCategory('all')} className={chip(category === 'all')}><CategoryIcon id="all" size={22} />All<span className="text-xs opacity-70">{PRODUCTS.length}</span></button>
@@ -208,6 +213,13 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
               className="w-full rounded-full border border-line bg-white py-3 pl-11 pr-4 text-sm outline-none transition focus:border-brand" />
           </label>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <label className="flex items-center gap-2 text-sm text-mute">
+              <span className="sr-only sm:not-sr-only">Sort</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value as 'cheapest' | 'default')} className="rounded-full border border-line bg-white px-3 py-2 text-sm font-medium text-ink outline-none focus:border-brand">
+                <option value="cheapest">Cheapest first</option>
+                <option value="default">LG order</option>
+              </select>
+            </label>
             <p className="text-sm text-mute" aria-live="polite">{items.length} {items.length === 1 ? 'product' : 'products'}</p>
             <div className="flex rounded-full border border-line p-1" role="group" aria-label="Layout">
               {([['slide', Rows3, 'Slider'], ['grid', LayoutGrid, 'Grid']] as const).map(([v, Icon, label]) => (
@@ -228,7 +240,7 @@ export function Catalogue({ category, setCategory }: { category: CategoryId | 'a
               <a href={waUrl(`${GENERAL_MESSAGE}\nSaya cari model: ${query}`)} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.wa} mt-5`}><MessageCircle size={18} strokeWidth={1.75} />Ask on WhatsApp</a>
             </div>
           ) : (
-            <motion.div key={`${category}-${view}-${query}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
+            <motion.div key={`${category}-${view}-${query}-${sort}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
               {view === 'slide' ? (
                 <Slider items={items} />
               ) : (
@@ -264,7 +276,7 @@ export function ProductModal({ p, onClose }: { p: Product | null; onClose: () =>
               {x.label && <li className="flex gap-2 text-sm font-medium"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{x.label}</li>}
               {x.usp.map((u) => <li key={u} className="flex gap-2 text-sm"><Check size={18} strokeWidth={2} className="shrink-0 text-brand" />{u}</li>)}
             </ul>
-            <p className="mt-5 text-xs leading-relaxed text-mute">Listed on LG Malaysia on {SITE.pricesCheckedOn}. {x.monthly ? 'Promo and regular prices can change and need eligibility checks.' : 'MOFAZZ will share the monthly price on WhatsApp.'}</p>
+            <p className="mt-5 text-xs leading-relaxed text-mute">{headline(x) ? `Prices and promotions follow LG Subscribe terms and need an eligibility check. Other plans and services are available: ask MOFAZZ. Checked ${SITE.pricesCheckedOn}.` : 'MOFAZZ will share the monthly price on WhatsApp.'}</p>
             <div className="mt-auto flex flex-wrap gap-3 pt-6">
               <button onClick={() => { onClose(); openOrder(x) }} className={`${btn.base} ${btn.red} flex-1`}>Order now</button>
               {x.sourceUrl && <a href={x.sourceUrl} target="_blank" rel="noopener noreferrer" className={`${btn.base} ${btn.line}`}>LG page<ExternalLink size={16} strokeWidth={1.75} /></a>}

@@ -2,9 +2,9 @@ import { DETAILS } from './productDetails'
 
 // EDIT HERE to add, remove or change products. No component needs to change.
 //
-// Every product below was read from the LG Malaysia LG Subscribe listing
-// (https://www.lg.com/my/lg-subscribe/all/) on SITE.pricesCheckedOn, with the photo from the same listing.
-// Prices and promos change: re-check them and update SITE.pricesCheckedOn.
+// Product names, photos, features and sizes were read from the LG Malaysia LG Subscribe pages.
+// Prices: products listed in cardPrices.ts use the January 2027 price list (see pricing.ts for how the cheapest offer is chosen).
+// Any other product keeps LG's public price in monthly / regularMonthly / promoMonths below.
 // Prices refreshed from each LG product page on 16 Dec 2026: 31 were unchanged, 26 gained a price.
 // A product with no monthly price on the listing shows "Monthly price on request".
 // Photos live in /public/products/<id>.jpg.
@@ -130,19 +130,3 @@ const BASE: BaseProduct[] = [
 ]
 
 export const PRODUCTS: Product[] = BASE.map((p) => ({ ...p, ...DETAILS[p.id] }))
-
-// What the customer pays in the first 12 months: the promo price for its months, then the regular price.
-export const first12 = (p: Product) => {
-  if (!p.monthly) return null
-  const promo = Math.min(p.regularMonthly && p.promoMonths ? p.promoMonths : 12, 12)
-  const total = p.monthly * promo + (p.regularMonthly ?? p.monthly) * (12 - promo)
-  return { total, avg: Math.round(total / 12) }
-}
-
-export const priceLine = (p: Product) =>
-  p.monthly ? `RM ${p.monthly} / month` : 'Monthly price on request'
-
-export const promoLine = (p: Product) =>
-  p.monthly && p.regularMonthly && p.promoMonths
-    ? `First ${p.promoMonths} months, then RM ${p.regularMonthly} / month`
-    : ''

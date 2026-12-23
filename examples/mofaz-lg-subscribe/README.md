@@ -25,13 +25,13 @@ Deploy `dist/` to any static host (Hostinger, Netlify, Cloudflare Pages, GitHub 
 ## About the data
 
 - `src/data/products.ts` holds 60 products with prices, care periods and photos, read from the LG Malaysia
-  LG Subscribe listing (https://www.lg.com/my/lg-subscribe/all/) on 16 Dec 2026. LG lists 71. The other 11 sit behind
+  LG Subscribe listing (https://www.lg.com/my/lg-subscribe/all/) on 16 Dec 2026 (product data). LG lists 71. The other 11 sit behind
   the site's "View more" button, which could not be loaded automatically (LG blocks automated browsers). Add them to
   `products.ts` by hand, or ask for another data pull.
 - Product photos, the hero banners and the benefit images in `public/` were copied from the LG Malaysia site at the
   owner's request. LG owns them: remove or replace any of them if LG objects.
 - The hero slides, "What is LG Subscribe?", "3 Benefits" and Care Service text follow the LG Malaysia LG Subscribe
-  homepage. The Ohsem dates and offers are LG's own and expire: edit `SLIDES` in `src/components/Hero.tsx`.
+  homepage. The first slide is generated from the live prices (cheapest offer); offers carry an end date in `src/data/cardPrices.ts` and drop off by themselves.
 - Products with no monthly price on the LG listing show "Monthly price on request". Contract length is not on the
   list page, so cards show the care or warranty period instead. FAQ answers tagged "To confirm with MOFAZZ" need your
   own confirmed terms.

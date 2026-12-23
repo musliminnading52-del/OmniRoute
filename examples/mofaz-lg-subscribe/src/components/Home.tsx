@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { STEPS } from '../data/content'
 import { CATEGORIES, PRODUCTS } from '../data/products'
+import { fromPrices } from '../data/pricing'
 import { GENERAL_MESSAGE, waUrl } from '../lib/whatsapp'
 import { useActions } from '../ctx'
 import { CategoryIcon } from './CategoryIcon'
@@ -120,6 +121,7 @@ export function ThreeBenefits() {
 
 export function CategoryTiles() {
   const { goCategory } = useActions()
+  const from = fromPrices(PRODUCTS)
   return (
     <section className="bg-white pt-16 sm:pt-24">
       <Container>
@@ -131,7 +133,7 @@ export function CategoryTiles() {
           {CATEGORIES.map((c) => {
             return (
               <button key={c.id} onClick={() => goCategory(c.id)} className="press group flex flex-col items-center gap-3 rounded-2xl bg-beige p-4 text-center text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-beige2">
-                <span className="grid size-14 place-items-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><CategoryIcon id={c.id} size={34} /></span>{c.label}
+                <span className="grid size-14 place-items-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><CategoryIcon id={c.id} size={34} /></span>{c.label}{from[c.id] !== undefined && <span className="text-xs font-bold text-brand">from RM{from[c.id]} / month</span>}
               </button>
             )
           })}
